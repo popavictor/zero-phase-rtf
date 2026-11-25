@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+c/zp_bench
+c/build/
+daisy/ZPSelfTest/build/
+esp32/ZPSelfTest/build*/
+esp32/ZPSelfTest/sdkconfig
+esp32/ZPSelfTest/sdkconfig.old
+stm32/ZPSelfTest/build/
+demo/output/
+models/my_model*
+.DS_Store
+.vscode/

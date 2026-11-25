@@ -1,0 +1,29 @@
+# Settings for an ESP32-S3-WROOM-1-N16R8 board. Read by "idf.py set-target esp32s3"
+# and by the first build; afterwards the values live in "sdkconfig" (delete it to re-apply).
+CONFIG_IDF_TARGET="esp32s3"
+
+# CPU at 240 MHz (the default is 160 MHz)
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# Optimisation for speed (zprt itself is compiled with -O3, see main/CMakeLists.txt)
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# 16 MB quad-SPI flash at 80 MHz, as on the WROOM-1-N16R8 module
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# Largest caches (code and the model constants are read from flash through them)
+CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB=y
+CONFIG_ESP32S3_DATA_CACHE_64KB=y
+CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
+
+# The test keeps core 1 busy for minutes: no task watchdog, which would otherwise print
+# warnings (and take time) in the middle of a measurement.
+CONFIG_ESP_TASK_WDT_EN=n
+
+# Console on UART0 = the "COM" USB-C port (default; stated here to be explicit)
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+
+# The 8 MB octal PSRAM is not needed and stays disabled.
