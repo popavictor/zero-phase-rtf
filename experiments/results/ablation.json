@@ -1,0 +1,726 @@
+{
+ "lpc": [
+  {
+   "param": "base",
+   "value": null,
+   "cfg": {
+    "order": 32,
+    "window": 2048,
+    "horizon": 1024,
+    "update_every": 1,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 22.59637703961834,
+    "music2": 22.010880393266483,
+    "bass_tones": 45.7541295055415,
+    "pink_noise": 26.007786348538
+   },
+   "music": 22.30362871644241,
+   "ops": {
+    "fit": 327680.0,
+    "extrap": 32768,
+    "map": 10240,
+    "total": 370688.0
+   }
+  },
+  {
+   "param": "order",
+   "value": 8,
+   "cfg": {
+    "order": 8,
+    "window": 2048,
+    "horizon": 1024,
+    "update_every": 1,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 22.459844498345234,
+    "music2": 21.99732685024771,
+    "bass_tones": 45.7541294107002,
+    "pink_noise": 24.274318697656252
+   },
+   "music": 22.228585674296472,
+   "ops": {
+    "fit": 81920.0,
+    "extrap": 8192,
+    "map": 10240,
+    "total": 100352.0
+   }
+  },
+  {
+   "param": "order",
+   "value": 16,
+   "cfg": {
+    "order": 16,
+    "window": 2048,
+    "horizon": 1024,
+    "update_every": 1,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 22.501033428469718,
+    "music2": 22.12689587656383,
+    "bass_tones": 45.754119615127436,
+    "pink_noise": 25.35090409509809
+   },
+   "music": 22.313964652516773,
+   "ops": {
+    "fit": 163840.0,
+    "extrap": 16384,
+    "map": 10240,
+    "total": 190464.0
+   }
+  },
+  {
+   "param": "order",
+   "value": 64,
+   "cfg": {
+    "order": 64,
+    "window": 2048,
+    "horizon": 1024,
+    "update_every": 1,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 23.10902311660666,
+    "music2": 23.468376471597203,
+    "bass_tones": 45.7541295055415,
+    "pink_noise": 26.28199203629002
+   },
+   "music": 23.28869979410193,
+   "ops": {
+    "fit": 655360.0,
+    "extrap": 65536,
+    "map": 10240,
+    "total": 731136.0
+   }
+  },
+  {
+   "param": "window",
+   "value": 512,
+   "cfg": {
+    "order": 32,
+    "window": 512,
+    "horizon": 1024,
+    "update_every": 1,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 22.38359419749768,
+    "music2": 21.946416271471737,
+    "bass_tones": 37.20663128251089,
+    "pink_noise": 25.934608658733374
+   },
+   "music": 22.16500523448471,
+   "ops": {
+    "fit": 81920.0,
+    "extrap": 32768,
+    "map": 10240,
+    "total": 124928.0
+   }
+  },
+  {
+   "param": "window",
+   "value": 1024,
+   "cfg": {
+    "order": 32,
+    "window": 1024,
+    "horizon": 1024,
+    "update_every": 1,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 22.54494412144243,
+    "music2": 22.019442961455987,
+    "bass_tones": 39.40198430759288,
+    "pink_noise": 25.956313973563216
+   },
+   "music": 22.28219354144921,
+   "ops": {
+    "fit": 163840.0,
+    "extrap": 32768,
+    "map": 10240,
+    "total": 206848.0
+   }
+  },
+  {
+   "param": "window",
+   "value": 4096,
+   "cfg": {
+    "order": 32,
+    "window": 4096,
+    "horizon": 1024,
+    "update_every": 1,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 22.552638489436944,
+    "music2": 21.86853614553965,
+    "bass_tones": 46.43080448400084,
+    "pink_noise": 26.072505358660845
+   },
+   "music": 22.210587317488297,
+   "ops": {
+    "fit": 655360.0,
+    "extrap": 32768,
+    "map": 10240,
+    "total": 698368.0
+   }
+  },
+  {
+   "param": "horizon",
+   "value": 256,
+   "cfg": {
+    "order": 32,
+    "window": 2048,
+    "horizon": 256,
+    "update_every": 1,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 22.597125486175532,
+    "music2": 21.99188756858304,
+    "bass_tones": 39.29743682736608,
+    "pink_noise": 26.007232677735644
+   },
+   "music": 22.294506527379284,
+   "ops": {
+    "fit": 327680.0,
+    "extrap": 8192,
+    "map": 2560,
+    "total": 338432.0
+   }
+  },
+  {
+   "param": "horizon",
+   "value": 512,
+   "cfg": {
+    "order": 32,
+    "window": 2048,
+    "horizon": 512,
+    "update_every": 1,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 22.596257307936934,
+    "music2": 22.010406940183856,
+    "bass_tones": 45.615645563796036,
+    "pink_noise": 26.00774391222272
+   },
+   "music": 22.303332124060397,
+   "ops": {
+    "fit": 327680.0,
+    "extrap": 16384,
+    "map": 5120,
+    "total": 349184.0
+   }
+  },
+  {
+   "param": "horizon",
+   "value": 2048,
+   "cfg": {
+    "order": 32,
+    "window": 2048,
+    "horizon": 2048,
+    "update_every": 1,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 22.596377149363832,
+    "music2": 22.010882359344937,
+    "bass_tones": 45.744106901771,
+    "pink_noise": 26.00778716682185
+   },
+   "music": 22.303629754354382,
+   "ops": {
+    "fit": 327680.0,
+    "extrap": 65536,
+    "map": 20480,
+    "total": 413696.0
+   }
+  },
+  {
+   "param": "update_every",
+   "value": 2,
+   "cfg": {
+    "order": 32,
+    "window": 2048,
+    "horizon": 1024,
+    "update_every": 2,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 22.501937231876546,
+    "music2": 21.9898927102494,
+    "bass_tones": 45.8649752104614,
+    "pink_noise": 25.977823585405638
+   },
+   "music": 22.245914971062973,
+   "ops": {
+    "fit": 163840.0,
+    "extrap": 32768,
+    "map": 10240,
+    "total": 206848.0
+   }
+  },
+  {
+   "param": "update_every",
+   "value": 4,
+   "cfg": {
+    "order": 32,
+    "window": 2048,
+    "horizon": 1024,
+    "update_every": 4,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 21.759950941958422,
+    "music2": 21.7242952644948,
+    "bass_tones": 45.62478626201343,
+    "pink_noise": 25.926181469260236
+   },
+   "music": 21.74212310322661,
+   "ops": {
+    "fit": 81920.0,
+    "extrap": 32768,
+    "map": 10240,
+    "total": 124928.0
+   }
+  },
+  {
+   "param": "update_every",
+   "value": 8,
+   "cfg": {
+    "order": 32,
+    "window": 2048,
+    "horizon": 1024,
+    "update_every": 8,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 21.380852283292526,
+    "music2": 21.273512671424616,
+    "bass_tones": 45.32617001537644,
+    "pink_noise": 25.837094213058727
+   },
+   "music": 21.32718247735857,
+   "ops": {
+    "fit": 40960.0,
+    "extrap": 32768,
+    "map": 10240,
+    "total": 83968.0
+   }
+  },
+  {
+   "param": "update_every",
+   "value": 16,
+   "cfg": {
+    "order": 32,
+    "window": 2048,
+    "horizon": 1024,
+    "update_every": 16,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 21.172027987523183,
+    "music2": 20.35378753231275,
+    "bass_tones": 45.30439928326526,
+    "pink_noise": 25.769330781402672
+   },
+   "music": 20.762907759917965,
+   "ops": {
+    "fit": 20480.0,
+    "extrap": 32768,
+    "map": 10240,
+    "total": 63488.0
+   }
+  },
+  {
+   "param": "method",
+   "value": "autocorr",
+   "cfg": {
+    "order": 32,
+    "window": 2048,
+    "horizon": 1024,
+    "update_every": 1,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 21.871315321118207,
+    "music2": 21.449845337092775,
+    "bass_tones": 27.50387928193551,
+    "pink_noise": 25.526208366472144
+   },
+   "music": 21.660580329105493,
+   "ops": {
+    "fit": 70656.0,
+    "extrap": 32768,
+    "map": 10240,
+    "total": 113664.0
+   }
+  }
+ ],
+ "lpctiny": [
+  {
+   "param": "base",
+   "value": null,
+   "cfg": {
+    "order": 8,
+    "window": 512,
+    "horizon": 256,
+    "update_every": 8,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 21.796637170387516,
+    "music2": 21.488709498323963,
+    "bass_tones": 24.86590896270409,
+    "pink_noise": 23.839715849814397
+   },
+   "music": 21.64267333435574,
+   "ops": {
+    "fit": 648.0,
+    "extrap": 2048,
+    "map": 2560,
+    "total": 5256.0
+   }
+  },
+  {
+   "param": "order",
+   "value": 16,
+   "cfg": {
+    "order": 16,
+    "window": 512,
+    "horizon": 256,
+    "update_every": 8,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 21.733555871753445,
+    "music2": 21.57856121192478,
+    "bass_tones": 27.569742150313274,
+    "pink_noise": 24.704202377995404
+   },
+   "music": 21.656058541839112,
+   "ops": {
+    "fit": 1184.0,
+    "extrap": 4096,
+    "map": 2560,
+    "total": 7840.0
+   }
+  },
+  {
+   "param": "order",
+   "value": 32,
+   "cfg": {
+    "order": 32,
+    "window": 512,
+    "horizon": 256,
+    "update_every": 8,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 21.642454378842043,
+    "music2": 21.434907558847588,
+    "bass_tones": 27.855213088011133,
+    "pink_noise": 25.128773437177585
+   },
+   "music": 21.538680968844815,
+   "ops": {
+    "fit": 2304.0,
+    "extrap": 8192,
+    "map": 2560,
+    "total": 13056.0
+   }
+  },
+  {
+   "param": "order",
+   "value": 64,
+   "cfg": {
+    "order": 64,
+    "window": 512,
+    "horizon": 256,
+    "update_every": 8,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 21.873112823926128,
+    "music2": 22.258074233488877,
+    "bass_tones": 29.533868681588284,
+    "pink_noise": 24.918995421390946
+   },
+   "music": 22.065593528707502,
+   "ops": {
+    "fit": 4736.0,
+    "extrap": 16384,
+    "map": 2560,
+    "total": 23680.0
+   }
+  },
+  {
+   "param": "window",
+   "value": 1024,
+   "cfg": {
+    "order": 8,
+    "window": 1024,
+    "horizon": 256,
+    "update_every": 8,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 21.704569533733586,
+    "music2": 21.418109382049945,
+    "bass_tones": 25.10287454222069,
+    "pink_noise": 23.779479297431582
+   },
+   "music": 21.561339457891766,
+   "ops": {
+    "fit": 1288.0,
+    "extrap": 2048,
+    "map": 2560,
+    "total": 5896.0
+   }
+  },
+  {
+   "param": "window",
+   "value": 2048,
+   "cfg": {
+    "order": 8,
+    "window": 2048,
+    "horizon": 256,
+    "update_every": 8,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 21.42726419739195,
+    "music2": 20.92565171228264,
+    "bass_tones": 25.82485815715383,
+    "pink_noise": 23.83945511393889
+   },
+   "music": 21.176457954837296,
+   "ops": {
+    "fit": 2568.0,
+    "extrap": 2048,
+    "map": 2560,
+    "total": 7176.0
+   }
+  },
+  {
+   "param": "window",
+   "value": 4096,
+   "cfg": {
+    "order": 8,
+    "window": 4096,
+    "horizon": 256,
+    "update_every": 8,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 21.22818689977909,
+    "music2": 19.930938791593217,
+    "bass_tones": 25.925299716411303,
+    "pink_noise": 23.912226621999068
+   },
+   "music": 20.579562845686155,
+   "ops": {
+    "fit": 5128.0,
+    "extrap": 2048,
+    "map": 2560,
+    "total": 9736.0
+   }
+  },
+  {
+   "param": "horizon",
+   "value": 512,
+   "cfg": {
+    "order": 8,
+    "window": 512,
+    "horizon": 512,
+    "update_every": 8,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 21.801577958214367,
+    "music2": 21.504044943214925,
+    "bass_tones": 24.63208969538063,
+    "pink_noise": 23.83765608181465
+   },
+   "music": 21.652811450714644,
+   "ops": {
+    "fit": 648.0,
+    "extrap": 4096,
+    "map": 5120,
+    "total": 9864.0
+   }
+  },
+  {
+   "param": "horizon",
+   "value": 1024,
+   "cfg": {
+    "order": 8,
+    "window": 512,
+    "horizon": 1024,
+    "update_every": 8,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 21.801806132462033,
+    "music2": 21.504386124541398,
+    "bass_tones": 24.63510002163963,
+    "pink_noise": 23.83763355035712
+   },
+   "music": 21.653096128501716,
+   "ops": {
+    "fit": 648.0,
+    "extrap": 8192,
+    "map": 10240,
+    "total": 19080.0
+   }
+  },
+  {
+   "param": "horizon",
+   "value": 2048,
+   "cfg": {
+    "order": 8,
+    "window": 512,
+    "horizon": 2048,
+    "update_every": 8,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 21.80180589145134,
+    "music2": 21.50438770561457,
+    "bass_tones": 24.635109648029466,
+    "pink_noise": 23.83763350966705
+   },
+   "music": 21.653096798532957,
+   "ops": {
+    "fit": 648.0,
+    "extrap": 16384,
+    "map": 20480,
+    "total": 37512.0
+   }
+  },
+  {
+   "param": "update_every",
+   "value": 1,
+   "cfg": {
+    "order": 8,
+    "window": 512,
+    "horizon": 256,
+    "update_every": 1,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 22.11427978860778,
+    "music2": 21.97360513507253,
+    "bass_tones": 25.527921528966438,
+    "pink_noise": 24.077356594370734
+   },
+   "music": 22.043942461840153,
+   "ops": {
+    "fit": 5184.0,
+    "extrap": 2048,
+    "map": 2560,
+    "total": 9792.0
+   }
+  },
+  {
+   "param": "update_every",
+   "value": 2,
+   "cfg": {
+    "order": 8,
+    "window": 512,
+    "horizon": 256,
+    "update_every": 2,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 22.12259179496435,
+    "music2": 21.989894210030307,
+    "bass_tones": 25.371185758034784,
+    "pink_noise": 23.998531241159547
+   },
+   "music": 22.05624300249733,
+   "ops": {
+    "fit": 2592.0,
+    "extrap": 2048,
+    "map": 2560,
+    "total": 7200.0
+   }
+  },
+  {
+   "param": "update_every",
+   "value": 4,
+   "cfg": {
+    "order": 8,
+    "window": 512,
+    "horizon": 256,
+    "update_every": 4,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 22.03824434318074,
+    "music2": 21.72006944756391,
+    "bass_tones": 25.014970549117393,
+    "pink_noise": 23.90476222471642
+   },
+   "music": 21.879156895372326,
+   "ops": {
+    "fit": 1296.0,
+    "extrap": 2048,
+    "map": 2560,
+    "total": 5904.0
+   }
+  },
+  {
+   "param": "update_every",
+   "value": 16,
+   "cfg": {
+    "order": 8,
+    "window": 512,
+    "horizon": 256,
+    "update_every": 16,
+    "method": "autocorr"
+   },
+   "ser": {
+    "music1": 21.730324028786413,
+    "music2": 20.79336509693157,
+    "bass_tones": 24.71499721884073,
+    "pink_noise": 23.525971297353898
+   },
+   "music": 21.26184456285899,
+   "ops": {
+    "fit": 324.0,
+    "extrap": 2048,
+    "map": 2560,
+    "total": 4932.0
+   }
+  },
+  {
+   "param": "method",
+   "value": "burg",
+   "cfg": {
+    "order": 8,
+    "window": 512,
+    "horizon": 256,
+    "update_every": 8,
+    "method": "burg"
+   },
+   "ser": {
+    "music1": 21.937190169633386,
+    "music2": 21.52942882482922,
+    "bass_tones": 37.002248957871394,
+    "pink_noise": 24.076688595940887
+   },
+   "music": 21.733309497231303,
+   "ops": {
+    "fit": 2560.0,
+    "extrap": 2048,
+    "map": 2560,
+    "total": 7168.0
+   }
+  }
+ ]
+}

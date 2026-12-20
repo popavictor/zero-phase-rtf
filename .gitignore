@@ -10,3 +10,10 @@ stm32/ZPSelfTest/build/
 models/my_model*
 .DS_Store
 .vscode/
+experiments/_data/
+experiments/listening_results/
+experiments/results/*.npz
+experiments/mushra_site/audio/*.wav
+experiments/mushra_site/results/*.json
+tools/
+figures/

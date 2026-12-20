@@ -1,0 +1,549 @@
+{
+ "config": {
+  "trials": [
+   {
+    "id": "T1",
+    "setting": "A",
+    "excerpt": "Hollow Ground - Ill Fate",
+    "start": 0.5,
+    "reference": "audio/T1/ref.wav",
+    "stimuli": {
+     "ref": "audio/T1/ref.wav",
+     "anchor35": "audio/T1/anchor35.wav",
+     "trunc64": "audio/T1/trunc64.wav",
+     "zero64": "audio/T1/zero64.wav",
+     "lpctiny64": "audio/T1/lpctiny64.wav",
+     "lpc64": "audio/T1/lpc64.wav",
+     "nn64": "audio/T1/nn64.wav",
+     "zir128": "audio/T1/zir128.wav"
+    }
+   },
+   {
+    "id": "T2",
+    "setting": "A",
+    "excerpt": "Secretariat - Over The Top",
+    "start": 18.5,
+    "reference": "audio/T2/ref.wav",
+    "stimuli": {
+     "ref": "audio/T2/ref.wav",
+     "anchor35": "audio/T2/anchor35.wav",
+     "trunc64": "audio/T2/trunc64.wav",
+     "zero64": "audio/T2/zero64.wav",
+     "lpctiny64": "audio/T2/lpctiny64.wav",
+     "lpc64": "audio/T2/lpc64.wav",
+     "nn64": "audio/T2/nn64.wav",
+     "zir128": "audio/T2/zir128.wav"
+    }
+   },
+   {
+    "id": "T3",
+    "setting": "A",
+    "excerpt": "Secretariat - Borderline",
+    "start": 5.5,
+    "reference": "audio/T3/ref.wav",
+    "stimuli": {
+     "ref": "audio/T3/ref.wav",
+     "anchor35": "audio/T3/anchor35.wav",
+     "trunc64": "audio/T3/trunc64.wav",
+     "zero64": "audio/T3/zero64.wav",
+     "lpctiny64": "audio/T3/lpctiny64.wav",
+     "lpc64": "audio/T3/lpc64.wav",
+     "nn64": "audio/T3/nn64.wav",
+     "zir128": "audio/T3/zir128.wav"
+    }
+   },
+   {
+    "id": "T4",
+    "setting": "A",
+    "excerpt": "Timboz - Pony",
+    "start": 20.5,
+    "reference": "audio/T4/ref.wav",
+    "stimuli": {
+     "ref": "audio/T4/ref.wav",
+     "anchor35": "audio/T4/anchor35.wav",
+     "trunc64": "audio/T4/trunc64.wav",
+     "zero64": "audio/T4/zero64.wav",
+     "lpctiny64": "audio/T4/lpctiny64.wav",
+     "lpc64": "audio/T4/lpc64.wav",
+     "nn64": "audio/T4/nn64.wav",
+     "zir128": "audio/T4/zir128.wav"
+    }
+   },
+   {
+    "id": "T5",
+    "setting": "B",
+    "excerpt": "Buitraker - Revo X",
+    "start": 0.5,
+    "reference": "audio/T5/ref.wav",
+    "stimuli": {
+     "ref": "audio/T5/ref.wav",
+     "anchor35": "audio/T5/anchor35.wav",
+     "trunc64": "audio/T5/trunc64.wav",
+     "zero64": "audio/T5/zero64.wav",
+     "lpctiny64": "audio/T5/lpctiny64.wav",
+     "lpc64": "audio/T5/lpc64.wav",
+     "nn64": "audio/T5/nn64.wav",
+     "zir128": "audio/T5/zir128.wav"
+    }
+   },
+   {
+    "id": "T6",
+    "setting": "B",
+    "excerpt": "Raft Monk - Tiring",
+    "start": 7.5,
+    "reference": "audio/T6/ref.wav",
+    "stimuli": {
+     "ref": "audio/T6/ref.wav",
+     "anchor35": "audio/T6/anchor35.wav",
+     "trunc64": "audio/T6/trunc64.wav",
+     "zero64": "audio/T6/zero64.wav",
+     "lpctiny64": "audio/T6/lpctiny64.wav",
+     "lpc64": "audio/T6/lpc64.wav",
+     "nn64": "audio/T6/nn64.wav",
+     "zir128": "audio/T6/zir128.wav"
+    }
+   },
+   {
+    "id": "T7",
+    "setting": "B",
+    "excerpt": "Arise - Run Run Run",
+    "start": 5.5,
+    "reference": "audio/T7/ref.wav",
+    "stimuli": {
+     "ref": "audio/T7/ref.wav",
+     "anchor35": "audio/T7/anchor35.wav",
+     "trunc64": "audio/T7/trunc64.wav",
+     "zero64": "audio/T7/zero64.wav",
+     "lpctiny64": "audio/T7/lpctiny64.wav",
+     "lpc64": "audio/T7/lpc64.wav",
+     "nn64": "audio/T7/nn64.wav",
+     "zir128": "audio/T7/zir128.wav"
+    }
+   },
+   {
+    "id": "T8",
+    "setting": "C",
+    "excerpt": "Skelpolu - Resurrection",
+    "start": 4.5,
+    "reference": "audio/T8/ref.wav",
+    "stimuli": {
+     "ref": "audio/T8/ref.wav",
+     "anchor35": "audio/T8/anchor35.wav",
+     "trunc64": "audio/T8/trunc64.wav",
+     "zero64": "audio/T8/zero64.wav",
+     "lpctiny64": "audio/T8/lpctiny64.wav",
+     "lpc64": "audio/T8/lpc64.wav",
+     "nn64": "audio/T8/nn64.wav",
+     "zir128": "audio/T8/zir128.wav"
+    }
+   }
+  ],
+  "training": {
+   "id": "train",
+   "setting": "A",
+   "excerpt": "Angels In Amplifiers - I'm Alright",
+   "start": 20.5,
+   "reference": "audio/train/ref.wav",
+   "stimuli": {
+    "ref": "audio/train/ref.wav",
+    "anchor35": "audio/train/anchor35.wav",
+    "trunc64": "audio/train/trunc64.wav",
+    "zero64": "audio/train/zero64.wav",
+    "lpctiny64": "audio/train/lpctiny64.wav",
+    "lpc64": "audio/train/lpc64.wav",
+    "nn64": "audio/train/nn64.wav",
+    "zir128": "audio/train/zir128.wav"
+   }
+  },
+  "conditions": {
+   "ref": "Hidden reference",
+   "anchor35": "Anchor, 3.5 kHz low-pass",
+   "trunc64": "Truncation, no crossfade, L=64",
+   "zero64": "Zero, L=64",
+   "lpctiny64": "LPC tiny, L=64",
+   "lpc64": "LPC, L=64",
+   "nn64": "Neural, L=64",
+   "zir128": "ZIR, L=128"
+  }
+ },
+ "ser_of_stimuli": [
+  {
+   "trial": "T1",
+   "setting": "A",
+   "cond": "anchor35",
+   "ser": 17.76845086947167
+  },
+  {
+   "trial": "T1",
+   "setting": "A",
+   "cond": "trunc64",
+   "ser": 20.953436520755048
+  },
+  {
+   "trial": "T1",
+   "setting": "A",
+   "cond": "zero64",
+   "ser": 19.013052854066345
+  },
+  {
+   "trial": "T1",
+   "setting": "A",
+   "cond": "lpctiny64",
+   "ser": 20.826676029811427
+  },
+  {
+   "trial": "T1",
+   "setting": "A",
+   "cond": "lpc64",
+   "ser": 21.289236358273975
+  },
+  {
+   "trial": "T1",
+   "setting": "A",
+   "cond": "nn64",
+   "ser": 25.18143385315632
+  },
+  {
+   "trial": "T1",
+   "setting": "A",
+   "cond": "zir128",
+   "ser": 29.592559019605268
+  },
+  {
+   "trial": "T2",
+   "setting": "A",
+   "cond": "anchor35",
+   "ser": 13.0058866535812
+  },
+  {
+   "trial": "T2",
+   "setting": "A",
+   "cond": "trunc64",
+   "ser": 20.55846324121103
+  },
+  {
+   "trial": "T2",
+   "setting": "A",
+   "cond": "zero64",
+   "ser": 18.648530276443356
+  },
+  {
+   "trial": "T2",
+   "setting": "A",
+   "cond": "lpctiny64",
+   "ser": 20.92083300605109
+  },
+  {
+   "trial": "T2",
+   "setting": "A",
+   "cond": "lpc64",
+   "ser": 21.418405896468222
+  },
+  {
+   "trial": "T2",
+   "setting": "A",
+   "cond": "nn64",
+   "ser": 26.955073017860464
+  },
+  {
+   "trial": "T2",
+   "setting": "A",
+   "cond": "zir128",
+   "ser": 28.99149596757841
+  },
+  {
+   "trial": "T3",
+   "setting": "A",
+   "cond": "anchor35",
+   "ser": 15.5084046928804
+  },
+  {
+   "trial": "T3",
+   "setting": "A",
+   "cond": "trunc64",
+   "ser": 20.94451260029731
+  },
+  {
+   "trial": "T3",
+   "setting": "A",
+   "cond": "zero64",
+   "ser": 19.046303002208976
+  },
+  {
+   "trial": "T3",
+   "setting": "A",
+   "cond": "lpctiny64",
+   "ser": 20.169892155931862
+  },
+  {
+   "trial": "T3",
+   "setting": "A",
+   "cond": "lpc64",
+   "ser": 21.43911210254903
+  },
+  {
+   "trial": "T3",
+   "setting": "A",
+   "cond": "nn64",
+   "ser": 25.21574211466917
+  },
+  {
+   "trial": "T3",
+   "setting": "A",
+   "cond": "zir128",
+   "ser": 30.36478201960678
+  },
+  {
+   "trial": "T4",
+   "setting": "A",
+   "cond": "anchor35",
+   "ser": 14.87366590667616
+  },
+  {
+   "trial": "T4",
+   "setting": "A",
+   "cond": "trunc64",
+   "ser": 21.37639035949682
+  },
+  {
+   "trial": "T4",
+   "setting": "A",
+   "cond": "zero64",
+   "ser": 19.39504257170315
+  },
+  {
+   "trial": "T4",
+   "setting": "A",
+   "cond": "lpctiny64",
+   "ser": 20.971018955012948
+  },
+  {
+   "trial": "T4",
+   "setting": "A",
+   "cond": "lpc64",
+   "ser": 21.59989378221492
+  },
+  {
+   "trial": "T4",
+   "setting": "A",
+   "cond": "nn64",
+   "ser": 25.080200857579193
+  },
+  {
+   "trial": "T4",
+   "setting": "A",
+   "cond": "zir128",
+   "ser": 30.16857895341554
+  },
+  {
+   "trial": "T5",
+   "setting": "B",
+   "cond": "anchor35",
+   "ser": 24.516493881614963
+  },
+  {
+   "trial": "T5",
+   "setting": "B",
+   "cond": "trunc64",
+   "ser": 14.391806298165262
+  },
+  {
+   "trial": "T5",
+   "setting": "B",
+   "cond": "zero64",
+   "ser": 14.421906106646656
+  },
+  {
+   "trial": "T5",
+   "setting": "B",
+   "cond": "lpctiny64",
+   "ser": 14.902591952355031
+  },
+  {
+   "trial": "T5",
+   "setting": "B",
+   "cond": "lpc64",
+   "ser": 15.191544018204397
+  },
+  {
+   "trial": "T5",
+   "setting": "B",
+   "cond": "nn64",
+   "ser": 16.459218581971356
+  },
+  {
+   "trial": "T5",
+   "setting": "B",
+   "cond": "zir128",
+   "ser": 14.887890284066145
+  },
+  {
+   "trial": "T6",
+   "setting": "B",
+   "cond": "anchor35",
+   "ser": 18.589411407109413
+  },
+  {
+   "trial": "T6",
+   "setting": "B",
+   "cond": "trunc64",
+   "ser": 15.036843856801463
+  },
+  {
+   "trial": "T6",
+   "setting": "B",
+   "cond": "zero64",
+   "ser": 15.070096979705095
+  },
+  {
+   "trial": "T6",
+   "setting": "B",
+   "cond": "lpctiny64",
+   "ser": 15.44307266314579
+  },
+  {
+   "trial": "T6",
+   "setting": "B",
+   "cond": "lpc64",
+   "ser": 15.504894348482638
+  },
+  {
+   "trial": "T6",
+   "setting": "B",
+   "cond": "nn64",
+   "ser": 16.315150123823386
+  },
+  {
+   "trial": "T6",
+   "setting": "B",
+   "cond": "zir128",
+   "ser": 15.57441548186592
+  },
+  {
+   "trial": "T7",
+   "setting": "B",
+   "cond": "anchor35",
+   "ser": 23.186038190396747
+  },
+  {
+   "trial": "T7",
+   "setting": "B",
+   "cond": "trunc64",
+   "ser": 14.933666991213313
+  },
+  {
+   "trial": "T7",
+   "setting": "B",
+   "cond": "zero64",
+   "ser": 14.943263749021805
+  },
+  {
+   "trial": "T7",
+   "setting": "B",
+   "cond": "lpctiny64",
+   "ser": 15.650481282316997
+  },
+  {
+   "trial": "T7",
+   "setting": "B",
+   "cond": "lpc64",
+   "ser": 15.648480481800016
+  },
+  {
+   "trial": "T7",
+   "setting": "B",
+   "cond": "nn64",
+   "ser": 17.10062459174601
+  },
+  {
+   "trial": "T7",
+   "setting": "B",
+   "cond": "zir128",
+   "ser": 15.864324640542556
+  },
+  {
+   "trial": "T8",
+   "setting": "C",
+   "cond": "anchor35",
+   "ser": 7.359778034504761
+  },
+  {
+   "trial": "T8",
+   "setting": "C",
+   "cond": "trunc64",
+   "ser": 44.38219000485184
+  },
+  {
+   "trial": "T8",
+   "setting": "C",
+   "cond": "zero64",
+   "ser": 40.11392929790672
+  },
+  {
+   "trial": "T8",
+   "setting": "C",
+   "cond": "lpctiny64",
+   "ser": 41.57803931858409
+  },
+  {
+   "trial": "T8",
+   "setting": "C",
+   "cond": "lpc64",
+   "ser": 42.370145711273764
+  },
+  {
+   "trial": "T8",
+   "setting": "C",
+   "cond": "nn64",
+   "ser": 42.49318648848608
+  },
+  {
+   "trial": "T8",
+   "setting": "C",
+   "cond": "zir128",
+   "ser": 61.753464248694385
+  },
+  {
+   "trial": "train",
+   "setting": "A",
+   "cond": "anchor35",
+   "ser": 14.113231711934969
+  },
+  {
+   "trial": "train",
+   "setting": "A",
+   "cond": "trunc64",
+   "ser": 21.711363889838058
+  },
+  {
+   "trial": "train",
+   "setting": "A",
+   "cond": "zero64",
+   "ser": 19.781780217330574
+  },
+  {
+   "trial": "train",
+   "setting": "A",
+   "cond": "lpctiny64",
+   "ser": 21.81896424712985
+  },
+  {
+   "trial": "train",
+   "setting": "A",
+   "cond": "lpc64",
+   "ser": 22.628869843855156
+  },
+  {
+   "trial": "train",
+   "setting": "A",
+   "cond": "nn64",
+   "ser": 23.7422074566639
+  },
+  {
+   "trial": "train",
+   "setting": "A",
+   "cond": "zir128",
+   "ser": 31.01748932363275
+  }
+ ]
+}

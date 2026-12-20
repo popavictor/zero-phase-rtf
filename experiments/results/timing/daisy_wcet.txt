@@ -1,0 +1,17 @@
+Daisy is online
+===============
+==== E4c  zero-phase EQ self-test on Daisy Seed ====
+ZP|I|clock|480000000 Hz nominal, 480.0 MHz measured
+ZP|I|daisy build|BOOT_NONE (internal flash), neural model not included, 3000 hops per measurement, 3 runs (a few minutes)
+ZP|I|worst-case test|Daisy Seed (STM32H750, Cortex-M7 at 480 MHz), arm-none-eabi-gcc 15.3.1 20260627 -O3
+ZP|I|columns|config|refit|mode|hops|mean|p50|p99|p99.9|max|hop period|misses|over 80%
+ZP|W|zir|-|stereo|36000|56.5|55.0|55.0|58.3|57.4|1333.3|0|0
+ZP|W|zir-L128|-|stereo|36000|72.5|71.7|71.7|71.7|73.0|1333.3|0|0
+ZP|W|lpctiny|single|stereo|36000|335.7|298.3|605.0|605.0|605.3|1333.3|0|0
+ZP|W|lpctiny|spread|stereo|36000|337.6|321.7|431.7|431.7|433.9|1333.3|0|0
+ZP|W|lpctiny-D128|single|stereo|18000|410.9|336.7|643.3|643.3|642.3|2666.7|0|0
+ZP|W|lpctiny-D128|spread|stereo|18000|414.7|403.3|490.0|490.0|493.6|2666.7|0|0
+ZP|W|lpclite|single|stereo|36000|946.9|711.7|1661.7|1661.7|1664.3|1333.3|9000|9000
+ZP|W|lpclite|spread|stereo|36000|960.6|911.7|1115.0|1115.0|1117.1|1333.3|0|8999
+ZP|I|done|
+==== done. Copy all of the above into results/timing/daisy_wcet.txt ====

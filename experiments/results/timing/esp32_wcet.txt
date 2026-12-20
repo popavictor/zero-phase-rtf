@@ -1,0 +1,19 @@
+==== E4d  zero-phase EQ self-test on ESP32-S3 ====
+ZP|I|chip|esp32s3 rev v0.2, 2 cores, flash 16 MB
+ZP|I|clock|240 MHz nominal, 240.0 MHz measured; test task on core 1
+ZP|I|neural model|not included
+ZP|I|free internal RAM after set-up|147600 bytes
+ZP|I|design + zp_set_sos of the 5-band EQ (us, not part of the hop time)|76745.6
+(3000 hops per measurement, 3 runs: this takes a few minutes)
+ZP|I|worst-case test|ESP32-S3 rev v0.2 (Xtensa LX7) at 240 MHz, ESP-IDF v5.5.6, GCC 14.2.0 -O3
+ZP|I|columns|config|refit|mode|hops|mean|p50|p99|p99.9|max|hop period|misses|over 80%
+ZP|W|zir|-|stereo|36000|118.6|118.3|121.7|121.7|163.3|1333.3|0|0
+ZP|W|zir-L128|-|stereo|36000|152.2|151.7|155.0|155.0|156.7|1333.3|0|0
+ZP|W|lpctiny|single|stereo|36000|438.1|408.3|651.7|655.0|732.8|1333.3|0|0
+ZP|W|lpctiny|spread|stereo|36000|438.6|421.7|515.0|521.7|541.0|1333.3|0|0
+ZP|W|lpctiny-D128|single|stereo|18000|546.2|483.3|730.0|730.0|733.2|2666.7|0|0
+ZP|W|lpctiny-D128|spread|stereo|18000|546.7|543.3|610.0|610.0|613.6|2666.7|0|0
+ZP|W|lpclite|single|stereo|36000|994.6|818.3|1528.3|1528.3|1535.2|1333.3|9000|9000
+ZP|W|lpclite|spread|stereo|36000|995.3|1008.3|1101.7|1101.7|1105.4|1333.3|0|9000
+ZP|I|done|
+==== done. Copy all of the above into results/timing/esp32_wcet.txt ====

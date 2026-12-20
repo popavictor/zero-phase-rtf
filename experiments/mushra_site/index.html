@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Listening test – real-time zero-phase equalization</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%231f5fbf%27/%3E%3C/svg%3E">
+</head>
+<body>
+<header>
+  <div class="brand">SAI Lab · Listening test</div>
+  <div class="lang">
+    <button type="button" data-lang="en" class="langbtn">English</button>
+    <button type="button" data-lang="ro" class="langbtn">Română</button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Welcome and consent -->
+  <section id="p-welcome" class="page">
+    <h1 data-t="title"></h1>
+    <p data-t="intro1"></p>
+    <p data-t="intro2"></p>
+    <ul>
+      <li data-t="req1"></li>
+      <li data-t="req2"></li>
+      <li data-t="req3"></li>
+    </ul>
+    <h2 data-t="consentTitle"></h2>
+    <p data-t="consent1"></p>
+    <p data-t="consent2"></p>
+    <label class="check"><input type="checkbox" id="consent"> <span data-t="consentBox"></span></label>
+    <div class="nav"><button id="b-welcome" class="primary" disabled data-t="continue"></button></div>
+  </section>
+
+  <!-- 2. About you -->
+  <section id="p-info" class="page hidden">
+    <h1 data-t="infoTitle"></h1>
+    <div class="form">
+      <label><span data-t="age"></span>
+        <select id="f-age">
+          <option value=""></option><option>18-24</option><option>25-34</option><option>35-44</option>
+          <option>45-54</option><option>55-64</option><option>65+</option>
+        </select></label>
+      <label><span data-t="exp"></span>
+        <select id="f-exp">
+          <option value=""></option>
+          <option value="none" data-t="expNone"></option>
+          <option value="musician" data-t="expMus"></option>
+          <option value="audio" data-t="expAudio"></option>
+          <option value="researcher" data-t="expRes"></option>
+        </select></label>
+      <label><span data-t="tests"></span>
+        <select id="f-tests">
+          <option value=""></option>
+          <option value="0" data-t="never"></option>
+          <option value="1-3" data-t="few"></option>
+          <option value="4+" data-t="many"></option>
+        </select></label>
+      <label><span data-t="hp"></span><input type="text" id="f-hp" maxlength="80" placeholder="e.g. Sennheiser HD 650"></label>
+      <label><span data-t="hearing"></span>
+        <select id="f-hearing">
+          <option value=""></option>
+          <option value="no" data-t="no"></option>
+          <option value="yes" data-t="yes"></option>
+          <option value="na" data-t="preferNot"></option>
+        </select></label>
+    </div>
+    <p class="note" data-t="infoNote"></p>
+    <div class="nav"><button id="b-info" class="primary" disabled data-t="continue"></button></div>
+  </section>
+
+  <!-- 3. Level -->
+  <section id="p-level" class="page hidden">
+    <h1 data-t="levelTitle"></h1>
+    <p data-t="level1"></p>
+    <p data-t="level2"></p>
+    <div class="nav">
+      <button id="b-levelplay" data-t="playLoop"></button>
+      <button id="b-levelstop" data-t="stop"></button>
+      <button id="b-level" class="primary" data-t="continue"></button>
+    </div>
+    <div class="loading" id="level-loading"></div>
+  </section>
+
+  <!-- 4. Instructions -->
+  <section id="p-instr" class="page hidden">
+    <h1 data-t="instrTitle"></h1>
+    <p data-t="instr1"></p>
+    <p data-t="instr2"></p>
+    <p data-t="instr3"></p>
+    <p data-t="instr4"></p>
+    <p data-t="instr5"></p>
+    <div class="nav"><button id="b-instr" class="primary" data-t="startTraining"></button></div>
+  </section>
+
+  <!-- 5. Trial (used for training and test) -->
+  <section id="p-trial" class="page hidden">
+    <div class="trialhead">
+      <h1 id="trial-title"></h1>
+      <div id="trial-progress" class="muted"></div>
+    </div>
+    <p id="trial-hint" class="note"></p>
+    <div class="loading" id="trial-loading"></div>
+    <div id="trial-ui" class="hidden">
+      <div class="transport">
+        <button id="b-ref" class="refbtn" data-t="reference"></button>
+        <button id="b-stop" data-t="stop"></button>
+        <div class="pos"><div id="pos-bar"></div><div id="loop-band"></div></div>
+        <div class="looprow">
+          <span data-t="loop"></span>
+          <label class="loopl"><span data-t="loopStart"></span><input type="range" id="loop-a" min="0" max="1000" value="0"></label>
+          <label class="loopl"><span data-t="loopEnd"></span><input type="range" id="loop-b" min="0" max="1000" value="1000"></label>
+          <span id="loop-txt" class="muted"></span>
+        </div>
+      </div>
+      <div class="scale">
+        <span></span>
+        <div class="scalelabels">
+          <span data-t="bad"></span><span data-t="poor"></span><span data-t="fair"></span><span data-t="good"></span><span data-t="excellent"></span>
+        </div>
+        <span></span>
+      </div>
+      <div id="rows"></div>
+      <div class="nav">
+        <span id="trial-msg" class="warn"></span>
+        <button id="b-next" class="primary" data-t="next"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Between training and test -->
+  <section id="p-aftertrain" class="page hidden">
+    <h1 data-t="afterTitle"></h1>
+    <p data-t="after1"></p>
+    <div class="nav"><button id="b-aftertrain" class="primary" data-t="startTest"></button></div>
+  </section>
+
+  <!-- 7. End -->
+  <section id="p-end" class="page hidden">
+    <h1 data-t="endTitle"></h1>
+    <label class="block"><span data-t="comments"></span><textarea id="f-comments" rows="4" maxlength="2000"></textarea></label>
+    <div class="nav"><button id="b-submit" class="primary" data-t="submit"></button></div>
+    <p id="submit-msg"></p>
+    <div id="fallback" class="hidden">
+      <p data-t="fallback"></p>
+      <button id="b-download" data-t="download"></button>
+    </div>
+  </section>
+</main>
+
+<footer><span data-t="footer"></span></footer>
+
+<script src="config.js"></script>
+<script src="mushra.js"></script>
+</body>
+</html>

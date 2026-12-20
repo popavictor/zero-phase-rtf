@@ -1,0 +1,975 @@
+{
+ "trials": [
+  {
+   "setting": "A",
+   "name": "Hollow Ground - Ill Fate",
+   "start": 0.5,
+   "ser": 21.290500822976796,
+   "ser_all": 21.649496983270385
+  },
+  {
+   "setting": "A",
+   "name": "Secretariat - Over The Top",
+   "start": 18.5,
+   "ser": 21.413962001189297,
+   "ser_all": 21.559250615203368
+  },
+  {
+   "setting": "A",
+   "name": "Secretariat - Borderline",
+   "start": 5.5,
+   "ser": 21.445225153386115,
+   "ser_all": 21.608871437740227
+  },
+  {
+   "setting": "A",
+   "name": "Timboz - Pony",
+   "start": 20.5,
+   "ser": 21.60876222037981,
+   "ser_all": 21.871322473092043
+  },
+  {
+   "setting": "B",
+   "name": "Buitraker - Revo X",
+   "start": 0.5,
+   "ser": 15.225534508399148,
+   "ser_all": 15.481696950622325
+  },
+  {
+   "setting": "B",
+   "name": "Raft Monk - Tiring",
+   "start": 7.5,
+   "ser": 15.509408145311088,
+   "ser_all": 16.389253620589788
+  },
+  {
+   "setting": "B",
+   "name": "Arise - Run Run Run",
+   "start": 5.5,
+   "ser": 15.623715321597444,
+   "ser_all": 15.892867009700675
+  },
+  {
+   "setting": "C",
+   "name": "Skelpolu - Resurrection",
+   "start": 4.5,
+   "ser": 42.373817443983725,
+   "ser_all": 51.44881022842445
+  }
+ ],
+ "training": {
+  "setting": "A",
+  "name": "Angels In Amplifiers - I'm Alright",
+  "start": 20.5,
+  "ser": 22.62547366641779,
+  "ser_all": 22.998307217931753
+ },
+ "table": {
+  "A": [
+   {
+    "name": "Hollow Ground - Ill Fate",
+    "start": 0.5,
+    "ser": 21.290500822976796,
+    "ser_all": 21.649496983270385
+   },
+   {
+    "name": "Secretariat - Over The Top",
+    "start": 18.5,
+    "ser": 21.413962001189297,
+    "ser_all": 21.559250615203368
+   },
+   {
+    "name": "Secretariat - Borderline",
+    "start": 5.5,
+    "ser": 21.445225153386115,
+    "ser_all": 21.608871437740227
+   },
+   {
+    "name": "Timboz - Pony",
+    "start": 20.5,
+    "ser": 21.60876222037981,
+    "ser_all": 21.871322473092043
+   },
+   {
+    "name": "Bobby Nobody - Stitch Up",
+    "start": 20.5,
+    "ser": 21.61475684212772,
+    "ser_all": 21.977933730776115
+   },
+   {
+    "name": "Zeno - Signs",
+    "start": 20.5,
+    "ser": 21.717944626502963,
+    "ser_all": 22.284505747164065
+   },
+   {
+    "name": "The Long Wait - Dark Horses",
+    "start": 19.5,
+    "ser": 21.835205241393968,
+    "ser_all": 22.15292189267337
+   },
+   {
+    "name": "Louis Cressy Band - Good Time",
+    "start": 1.5,
+    "ser": 21.91694161700338,
+    "ser_all": 22.939214301356547
+   },
+   {
+    "name": "Georgia Wonder - Siren",
+    "start": 20.5,
+    "ser": 21.942209755995915,
+    "ser_all": 22.128618242566898
+   },
+   {
+    "name": "Ben Carrigan - We'll Talk About It All Tonight",
+    "start": 20.5,
+    "ser": 22.060588250112872,
+    "ser_all": 22.233201025753203
+   },
+   {
+    "name": "BKS - Too Much",
+    "start": 19.5,
+    "ser": 22.065948673297612,
+    "ser_all": 22.366299295191734
+   },
+   {
+    "name": "Raft Monk - Tiring",
+    "start": 13.5,
+    "ser": 22.067690828944766,
+    "ser_all": 22.123099179488406
+   },
+   {
+    "name": "Motor Tapes - Shore",
+    "start": 0.5,
+    "ser": 22.179313493981688,
+    "ser_all": 23.0288042318962
+   },
+   {
+    "name": "Carlos Gonzalez - A Place For Us",
+    "start": 10.5,
+    "ser": 22.184884441130443,
+    "ser_all": 22.553222931168733
+   },
+   {
+    "name": "Al James - Schoolboy Facination",
+    "start": 8.5,
+    "ser": 22.222583523063104,
+    "ser_all": 22.509194655685473
+   },
+   {
+    "name": "Signe Jakobsen - What Have You Done To Me",
+    "start": 13.5,
+    "ser": 22.304991384249885,
+    "ser_all": 22.851416793259908
+   },
+   {
+    "name": "The Mountaineering Club - Mallory",
+    "start": 1.5,
+    "ser": 22.320476703352178,
+    "ser_all": 22.663515360741737
+   },
+   {
+    "name": "The Doppler Shift - Atrophy",
+    "start": 12.5,
+    "ser": 22.441334169056955,
+    "ser_all": 22.866913245176136
+   },
+   {
+    "name": "Triviul feat. The Fiend - Widow",
+    "start": 16.5,
+    "ser": 22.460917473271227,
+    "ser_all": 23.098240580856356
+   },
+   {
+    "name": "Speak Softly - Broken Man",
+    "start": 1.5,
+    "ser": 22.461044725113734,
+    "ser_all": 23.79221215292825
+   },
+   {
+    "name": "The Sunshine Garcia Band - For I Am The Moon",
+    "start": 17.5,
+    "ser": 22.485535619472174,
+    "ser_all": 23.102286051716952
+   },
+   {
+    "name": "Nerve 9 - Pray For The Rain",
+    "start": 1.5,
+    "ser": 22.49020969948432,
+    "ser_all": 23.182085254402555
+   },
+   {
+    "name": "AM Contra - Heart Peripheral",
+    "start": 15.5,
+    "ser": 22.517574784895974,
+    "ser_all": 22.993852381111168
+   },
+   {
+    "name": "M.E.R.C. Music - Knockout",
+    "start": 8.5,
+    "ser": 22.51777831303491,
+    "ser_all": 22.92996571800841
+   },
+   {
+    "name": "Moosmusic - Big Dummy Shake",
+    "start": 10.5,
+    "ser": 22.567878956642346,
+    "ser_all": 22.82154282711991
+   },
+   {
+    "name": "Arise - Run Run Run",
+    "start": 15.5,
+    "ser": 22.590957121357377,
+    "ser_all": 22.959859481057432
+   },
+   {
+    "name": "The Easton Ellises - Falcon 69",
+    "start": 20.5,
+    "ser": 22.62521728401993,
+    "ser_all": 22.882392589705105
+   },
+   {
+    "name": "Angels In Amplifiers - I'm Alright",
+    "start": 20.5,
+    "ser": 22.62547366641779,
+    "ser_all": 22.998307217931753
+   },
+   {
+    "name": "Detsky Sad - Walkie Talkie",
+    "start": 17.5,
+    "ser": 22.627215279676758,
+    "ser_all": 22.90992985823354
+   },
+   {
+    "name": "Girls Under Glass - We Feel Alright",
+    "start": 18.5,
+    "ser": 22.641638323431113,
+    "ser_all": 23.05204364996738
+   },
+   {
+    "name": "Enda Reilly - Cur An Long Ag Seol",
+    "start": 0.5,
+    "ser": 22.849556065121895,
+    "ser_all": 23.101110784880245
+   },
+   {
+    "name": "BKS - Bulldozer",
+    "start": 20.5,
+    "ser": 22.886249526632692,
+    "ser_all": 23.293083746972293
+   },
+   {
+    "name": "Forkupines - Semantics",
+    "start": 13.5,
+    "ser": 23.28526907595655,
+    "ser_all": 23.521240136642096
+   },
+   {
+    "name": "Speak Softly - Like Horses",
+    "start": 10.5,
+    "ser": 23.37840993525097,
+    "ser_all": 24.07342371125768
+   },
+   {
+    "name": "Sambasevam Shanmugam - Kaathaadi",
+    "start": 12.5,
+    "ser": 23.42062237509291,
+    "ser_all": 23.541730678242054
+   },
+   {
+    "name": "Little Chicago's Finest - My Own",
+    "start": 3.5,
+    "ser": 23.454635768290487,
+    "ser_all": 23.89958147968288
+   },
+   {
+    "name": "Tom McKenzie - Directions",
+    "start": 8.5,
+    "ser": 23.474437429153983,
+    "ser_all": 25.259025453639367
+   },
+   {
+    "name": "Buitraker - Revo X",
+    "start": 20.5,
+    "ser": 23.56490137499257,
+    "ser_all": 23.978068789042695
+   },
+   {
+    "name": "Mu - Too Bright",
+    "start": 10.5,
+    "ser": 23.927645390395615,
+    "ser_all": 24.35048544117904
+   },
+   {
+    "name": "Side Effects Project - Sing With Me",
+    "start": 4.5,
+    "ser": 24.0169326071568,
+    "ser_all": 24.355233656714677
+   },
+   {
+    "name": "PR - Happy Daze",
+    "start": 16.5,
+    "ser": 24.096336658438624,
+    "ser_all": 24.313746328125614
+   },
+   {
+    "name": "We Fell From The Sky - Not You",
+    "start": 12.5,
+    "ser": 24.168802946494456,
+    "ser_all": 24.59179912650779
+   },
+   {
+    "name": "Cristina Vane - So Easy",
+    "start": 8.5,
+    "ser": 24.238268748718333,
+    "ser_all": 24.449345064000298
+   },
+   {
+    "name": "James Elder & Mark M Thompson - The English Actor",
+    "start": 10.5,
+    "ser": 24.302558414932758,
+    "ser_all": 24.566856419072742
+   },
+   {
+    "name": "Skelpolu - Resurrection",
+    "start": 11.5,
+    "ser": 24.476392590178854,
+    "ser_all": 25.492783814311547
+   },
+   {
+    "name": "Juliet's Rescue - Heartbeats",
+    "start": 20.5,
+    "ser": 24.606991681067854,
+    "ser_all": 24.690493392840338
+   },
+   {
+    "name": "The Easton Ellises (Baumi) - SDRNR",
+    "start": 20.5,
+    "ser": 24.621373425774948,
+    "ser_all": 24.808823704798833
+   },
+   {
+    "name": "Lyndsey Ollard - Catching Up",
+    "start": 5.5,
+    "ser": 24.709557239395842,
+    "ser_all": 26.489178856915
+   },
+   {
+    "name": "PR - Oh No",
+    "start": 13.5,
+    "ser": 24.727346174288254,
+    "ser_all": 25.131103531733
+   },
+   {
+    "name": "Punkdisco - Oral Hygiene",
+    "start": 3.5,
+    "ser": 25.83894918850852,
+    "ser_all": 26.521122144376253
+   }
+  ],
+  "B": [
+   {
+    "name": "Secretariat - Over The Top",
+    "start": 12.5,
+    "ser": 14.729148152929588,
+    "ser_all": 14.954916762370425
+   },
+   {
+    "name": "Buitraker - Revo X",
+    "start": 0.5,
+    "ser": 15.225534508399148,
+    "ser_all": 15.481696950622325
+   },
+   {
+    "name": "Hollow Ground - Ill Fate",
+    "start": 10.5,
+    "ser": 15.378860031158998,
+    "ser_all": 15.842431538651308
+   },
+   {
+    "name": "Raft Monk - Tiring",
+    "start": 7.5,
+    "ser": 15.509408145311088,
+    "ser_all": 16.389253620589788
+   },
+   {
+    "name": "Arise - Run Run Run",
+    "start": 5.5,
+    "ser": 15.623715321597444,
+    "ser_all": 15.892867009700675
+   },
+   {
+    "name": "BKS - Too Much",
+    "start": 12.5,
+    "ser": 15.661055580372484,
+    "ser_all": 16.279673325830114
+   },
+   {
+    "name": "BKS - Bulldozer",
+    "start": 2.5,
+    "ser": 15.7499697313342,
+    "ser_all": 16.21245906375905
+   },
+   {
+    "name": "Speak Softly - Broken Man",
+    "start": 0.5,
+    "ser": 15.818596187508971,
+    "ser_all": 18.60904955590947
+   },
+   {
+    "name": "Sambasevam Shanmugam - Kaathaadi",
+    "start": 8.5,
+    "ser": 16.00902296600578,
+    "ser_all": 17.214999880227893
+   },
+   {
+    "name": "Skelpolu - Resurrection",
+    "start": 6.5,
+    "ser": 16.102594157989056,
+    "ser_all": 18.376938377489473
+   },
+   {
+    "name": "Nerve 9 - Pray For The Rain",
+    "start": 0.5,
+    "ser": 16.114317601345807,
+    "ser_all": 17.4663826535545
+   },
+   {
+    "name": "PR - Happy Daze",
+    "start": 11.5,
+    "ser": 16.305663675575857,
+    "ser_all": 16.356737624657864
+   },
+   {
+    "name": "Little Chicago's Finest - My Own",
+    "start": 6.5,
+    "ser": 16.49516403865245,
+    "ser_all": 16.869340948436875
+   },
+   {
+    "name": "Ben Carrigan - We'll Talk About It All Tonight",
+    "start": 20.5,
+    "ser": 16.509075033475632,
+    "ser_all": 17.744850765692327
+   },
+   {
+    "name": "The Mountaineering Club - Mallory",
+    "start": 15.5,
+    "ser": 16.609621933272457,
+    "ser_all": 17.68828530605427
+   },
+   {
+    "name": "AM Contra - Heart Peripheral",
+    "start": 17.5,
+    "ser": 16.652345933459742,
+    "ser_all": 17.114254435620545
+   },
+   {
+    "name": "The Doppler Shift - Atrophy",
+    "start": 1.5,
+    "ser": 16.72157464623738,
+    "ser_all": 16.90706398730995
+   },
+   {
+    "name": "Signe Jakobsen - What Have You Done To Me",
+    "start": 19.5,
+    "ser": 16.726290189755066,
+    "ser_all": 17.274809589992653
+   },
+   {
+    "name": "Bobby Nobody - Stitch Up",
+    "start": 15.5,
+    "ser": 16.733440592331657,
+    "ser_all": 17.34154204787405
+   },
+   {
+    "name": "Georgia Wonder - Siren",
+    "start": 16.5,
+    "ser": 16.737207084270906,
+    "ser_all": 17.544510439716426
+   },
+   {
+    "name": "The Easton Ellises - Falcon 69",
+    "start": 19.5,
+    "ser": 16.766478110249416,
+    "ser_all": 17.01822147254402
+   },
+   {
+    "name": "Louis Cressy Band - Good Time",
+    "start": 3.5,
+    "ser": 16.77852351081017,
+    "ser_all": 17.664990184726147
+   },
+   {
+    "name": "Forkupines - Semantics",
+    "start": 10.5,
+    "ser": 16.860370603378524,
+    "ser_all": 17.19822429180336
+   },
+   {
+    "name": "Tom McKenzie - Directions",
+    "start": 19.5,
+    "ser": 16.89636485532398,
+    "ser_all": 18.10060112130281
+   },
+   {
+    "name": "Secretariat - Borderline",
+    "start": 19.5,
+    "ser": 16.95325845312896,
+    "ser_all": 17.745952826147523
+   },
+   {
+    "name": "Timboz - Pony",
+    "start": 18.5,
+    "ser": 17.15306965473558,
+    "ser_all": 17.601201910112653
+   },
+   {
+    "name": "The Easton Ellises (Baumi) - SDRNR",
+    "start": 20.5,
+    "ser": 17.398818255272207,
+    "ser_all": 18.266063021421626
+   },
+   {
+    "name": "Enda Reilly - Cur An Long Ag Seol",
+    "start": 20.5,
+    "ser": 17.420667160942212,
+    "ser_all": 17.743751008869847
+   },
+   {
+    "name": "Carlos Gonzalez - A Place For Us",
+    "start": 12.5,
+    "ser": 17.50105520059846,
+    "ser_all": 18.221620049224924
+   },
+   {
+    "name": "M.E.R.C. Music - Knockout",
+    "start": 20.5,
+    "ser": 17.504145324563417,
+    "ser_all": 18.925432001221495
+   },
+   {
+    "name": "The Long Wait - Dark Horses",
+    "start": 9.5,
+    "ser": 17.555069640747778,
+    "ser_all": 18.307139351588553
+   },
+   {
+    "name": "Al James - Schoolboy Facination",
+    "start": 8.5,
+    "ser": 17.574998363826232,
+    "ser_all": 18.95889662735573
+   },
+   {
+    "name": "The Sunshine Garcia Band - For I Am The Moon",
+    "start": 17.5,
+    "ser": 17.62005692023599,
+    "ser_all": 18.222423321253146
+   },
+   {
+    "name": "Angels In Amplifiers - I'm Alright",
+    "start": 0.5,
+    "ser": 17.83384271250161,
+    "ser_all": 18.202934614960157
+   },
+   {
+    "name": "Moosmusic - Big Dummy Shake",
+    "start": 7.5,
+    "ser": 17.884365393151512,
+    "ser_all": 18.240393276539923
+   },
+   {
+    "name": "PR - Oh No",
+    "start": 19.5,
+    "ser": 17.89679830535386,
+    "ser_all": 18.014136691013242
+   },
+   {
+    "name": "Side Effects Project - Sing With Me",
+    "start": 6.5,
+    "ser": 17.899293177059924,
+    "ser_all": 18.27511516070184
+   },
+   {
+    "name": "Zeno - Signs",
+    "start": 15.5,
+    "ser": 18.086906574630113,
+    "ser_all": 18.761824149184573
+   },
+   {
+    "name": "Mu - Too Bright",
+    "start": 3.5,
+    "ser": 18.092159524804273,
+    "ser_all": 18.64063788525811
+   },
+   {
+    "name": "Motor Tapes - Shore",
+    "start": 0.5,
+    "ser": 18.126475889498323,
+    "ser_all": 19.302594555891257
+   },
+   {
+    "name": "Cristina Vane - So Easy",
+    "start": 0.5,
+    "ser": 18.2366309867514,
+    "ser_all": 18.456778759763566
+   },
+   {
+    "name": "Girls Under Glass - We Feel Alright",
+    "start": 0.5,
+    "ser": 18.55469029524889,
+    "ser_all": 18.7502574863479
+   },
+   {
+    "name": "We Fell From The Sky - Not You",
+    "start": 13.5,
+    "ser": 18.654134432180808,
+    "ser_all": 19.29987165305993
+   },
+   {
+    "name": "Detsky Sad - Walkie Talkie",
+    "start": 14.5,
+    "ser": 19.18428889329793,
+    "ser_all": 19.70290703965826
+   },
+   {
+    "name": "James Elder & Mark M Thompson - The English Actor",
+    "start": 10.5,
+    "ser": 19.289374485491713,
+    "ser_all": 19.736090200343245
+   },
+   {
+    "name": "Punkdisco - Oral Hygiene",
+    "start": 12.5,
+    "ser": 19.44710691592502,
+    "ser_all": 20.248424048937267
+   },
+   {
+    "name": "Juliet's Rescue - Heartbeats",
+    "start": 5.5,
+    "ser": 19.873212029571498,
+    "ser_all": 20.150938702935278
+   },
+   {
+    "name": "Triviul feat. The Fiend - Widow",
+    "start": 20.5,
+    "ser": 20.511471969627692,
+    "ser_all": 20.994702653936464
+   },
+   {
+    "name": "Lyndsey Ollard - Catching Up",
+    "start": 6.5,
+    "ser": 21.732410216301922,
+    "ser_all": 23.932208258149107
+   },
+   {
+    "name": "Speak Softly - Like Horses",
+    "start": 10.5,
+    "ser": 22.05094170272609,
+    "ser_all": 22.712928456784333
+   }
+  ],
+  "C": [
+   {
+    "name": "Skelpolu - Resurrection",
+    "start": 4.5,
+    "ser": 42.373817443983725,
+    "ser_all": 51.44881022842445
+   },
+   {
+    "name": "Signe Jakobsen - What Have You Done To Me",
+    "start": 20.5,
+    "ser": 43.1564405981114,
+    "ser_all": 43.9700638615955
+   },
+   {
+    "name": "Moosmusic - Big Dummy Shake",
+    "start": 4.5,
+    "ser": 43.17844314131442,
+    "ser_all": 43.891867741069966
+   },
+   {
+    "name": "M.E.R.C. Music - Knockout",
+    "start": 18.5,
+    "ser": 43.197098253389335,
+    "ser_all": 43.743662053682655
+   },
+   {
+    "name": "Angels In Amplifiers - I'm Alright",
+    "start": 3.5,
+    "ser": 43.91010381984583,
+    "ser_all": 44.62715005115811
+   },
+   {
+    "name": "Detsky Sad - Walkie Talkie",
+    "start": 20.5,
+    "ser": 43.959279072832345,
+    "ser_all": 44.55617409823234
+   },
+   {
+    "name": "Nerve 9 - Pray For The Rain",
+    "start": 7.5,
+    "ser": 44.01314201799791,
+    "ser_all": 44.52165468531543
+   },
+   {
+    "name": "Lyndsey Ollard - Catching Up",
+    "start": 15.5,
+    "ser": 44.0217230333106,
+    "ser_all": 44.25479267906519
+   },
+   {
+    "name": "We Fell From The Sky - Not You",
+    "start": 4.5,
+    "ser": 44.11458990832699,
+    "ser_all": 45.14465908616387
+   },
+   {
+    "name": "Motor Tapes - Shore",
+    "start": 8.5,
+    "ser": 44.181592001615435,
+    "ser_all": 44.50707134716308
+   },
+   {
+    "name": "James Elder & Mark M Thompson - The English Actor",
+    "start": 20.5,
+    "ser": 44.20385501391547,
+    "ser_all": 45.22764279146849
+   },
+   {
+    "name": "Al James - Schoolboy Facination",
+    "start": 16.5,
+    "ser": 44.21330335331707,
+    "ser_all": 44.988026237261884
+   },
+   {
+    "name": "The Easton Ellises - Falcon 69",
+    "start": 16.5,
+    "ser": 44.22285034397266,
+    "ser_all": 44.52161914148516
+   },
+   {
+    "name": "Triviul feat. The Fiend - Widow",
+    "start": 1.5,
+    "ser": 44.43845184170477,
+    "ser_all": 44.96608702796841
+   },
+   {
+    "name": "Speak Softly - Like Horses",
+    "start": 4.5,
+    "ser": 44.598676803219874,
+    "ser_all": 45.663235973802244
+   },
+   {
+    "name": "Louis Cressy Band - Good Time",
+    "start": 11.5,
+    "ser": 44.59929321047515,
+    "ser_all": 45.581846638079675
+   },
+   {
+    "name": "Ben Carrigan - We'll Talk About It All Tonight",
+    "start": 13.5,
+    "ser": 44.92556056673437,
+    "ser_all": 46.27859753402348
+   },
+   {
+    "name": "Carlos Gonzalez - A Place For Us",
+    "start": 2.5,
+    "ser": 44.960416709054094,
+    "ser_all": 46.161294012466534
+   },
+   {
+    "name": "Bobby Nobody - Stitch Up",
+    "start": 7.5,
+    "ser": 45.133823058912704,
+    "ser_all": 45.876299639351856
+   },
+   {
+    "name": "Timboz - Pony",
+    "start": 1.5,
+    "ser": 45.19482917932103,
+    "ser_all": 46.22870988025586
+   },
+   {
+    "name": "Zeno - Signs",
+    "start": 11.5,
+    "ser": 45.297263203290754,
+    "ser_all": 45.80357474658264
+   },
+   {
+    "name": "Tom McKenzie - Directions",
+    "start": 11.5,
+    "ser": 45.42823476130965,
+    "ser_all": 48.51662527214415
+   },
+   {
+    "name": "The Sunshine Garcia Band - For I Am The Moon",
+    "start": 20.5,
+    "ser": 45.45850996801938,
+    "ser_all": 47.42681754812157
+   },
+   {
+    "name": "Hollow Ground - Ill Fate",
+    "start": 1.5,
+    "ser": 45.59785078696423,
+    "ser_all": 46.35833138842814
+   },
+   {
+    "name": "Side Effects Project - Sing With Me",
+    "start": 1.5,
+    "ser": 45.85306319651947,
+    "ser_all": 46.520305211948745
+   },
+   {
+    "name": "The Mountaineering Club - Mallory",
+    "start": 20.5,
+    "ser": 45.86621438672196,
+    "ser_all": 46.563275869070644
+   },
+   {
+    "name": "BKS - Too Much",
+    "start": 20.5,
+    "ser": 45.9150420035313,
+    "ser_all": 46.690839797259784
+   },
+   {
+    "name": "Secretariat - Borderline",
+    "start": 10.5,
+    "ser": 46.18739708287248,
+    "ser_all": 47.150142352938865
+   },
+   {
+    "name": "AM Contra - Heart Peripheral",
+    "start": 17.5,
+    "ser": 46.346955538754884,
+    "ser_all": 46.71358521329084
+   },
+   {
+    "name": "Mu - Too Bright",
+    "start": 20.5,
+    "ser": 46.41495591530733,
+    "ser_all": 48.13500598450762
+   },
+   {
+    "name": "Georgia Wonder - Siren",
+    "start": 16.5,
+    "ser": 46.43775928172569,
+    "ser_all": 46.9768199846844
+   },
+   {
+    "name": "The Easton Ellises (Baumi) - SDRNR",
+    "start": 20.5,
+    "ser": 46.461588415840794,
+    "ser_all": 47.4229854929499
+   },
+   {
+    "name": "Enda Reilly - Cur An Long Ag Seol",
+    "start": 4.5,
+    "ser": 46.54623929471996,
+    "ser_all": 47.91420440778798
+   },
+   {
+    "name": "Secretariat - Over The Top",
+    "start": 18.5,
+    "ser": 46.78487822071708,
+    "ser_all": 47.60530624198602
+   },
+   {
+    "name": "Cristina Vane - So Easy",
+    "start": 20.5,
+    "ser": 46.80576604615656,
+    "ser_all": 47.27840763973907
+   },
+   {
+    "name": "Girls Under Glass - We Feel Alright",
+    "start": 0.5,
+    "ser": 46.81255536533108,
+    "ser_all": 48.12575107932311
+   },
+   {
+    "name": "Forkupines - Semantics",
+    "start": 4.5,
+    "ser": 46.90144870194747,
+    "ser_all": 47.652632756350656
+   },
+   {
+    "name": "Raft Monk - Tiring",
+    "start": 13.5,
+    "ser": 47.13986306158121,
+    "ser_all": 47.54288977132238
+   },
+   {
+    "name": "Little Chicago's Finest - My Own",
+    "start": 7.5,
+    "ser": 47.25633710698326,
+    "ser_all": 47.84966794566213
+   },
+   {
+    "name": "Arise - Run Run Run",
+    "start": 15.5,
+    "ser": 47.63807609771721,
+    "ser_all": 48.480831778695816
+   },
+   {
+    "name": "Juliet's Rescue - Heartbeats",
+    "start": 20.5,
+    "ser": 47.67817938642355,
+    "ser_all": 48.41375831771099
+   },
+   {
+    "name": "The Doppler Shift - Atrophy",
+    "start": 9.5,
+    "ser": 47.73016724007711,
+    "ser_all": 48.71393339407174
+   },
+   {
+    "name": "Punkdisco - Oral Hygiene",
+    "start": 3.5,
+    "ser": 47.79354512360331,
+    "ser_all": 49.35908195472167
+   },
+   {
+    "name": "The Long Wait - Dark Horses",
+    "start": 17.5,
+    "ser": 47.7958422640187,
+    "ser_all": 49.17692869207088
+   },
+   {
+    "name": "Speak Softly - Broken Man",
+    "start": 18.5,
+    "ser": 48.2490859498984,
+    "ser_all": 49.68792394898337
+   },
+   {
+    "name": "PR - Happy Daze",
+    "start": 0.5,
+    "ser": 48.60829853644656,
+    "ser_all": 48.99015299558346
+   },
+   {
+    "name": "BKS - Bulldozer",
+    "start": 20.5,
+    "ser": 48.9933098990754,
+    "ser_all": 50.478043252615294
+   },
+   {
+    "name": "Buitraker - Revo X",
+    "start": 19.5,
+    "ser": 49.038678746340324,
+    "ser_all": 50.32867358902849
+   },
+   {
+    "name": "PR - Oh No",
+    "start": 16.5,
+    "ser": 49.11095207522504,
+    "ser_all": 49.819002520562194
+   },
+   {
+    "name": "Sambasevam Shanmugam - Kaathaadi",
+    "start": 0.5,
+    "ser": 50.965623976404046,
+    "ser_all": 51.76793291884451
+   }
+  ]
+ }
+}

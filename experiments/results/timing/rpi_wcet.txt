@@ -1,0 +1,11 @@
+ZP|I|worst-case test|zp_bench (POSIX), compiler 14.2.0
+ZP|I|columns|config|refit|mode|hops|mean|p50|p99|p99.9|max|hop period|misses|over 80%
+ZP|W|zir|-|stereo|36000|5.9|5.0|8.3|11.7|34.8|1333.3|0|0
+ZP|W|zir-L128|-|stereo|36000|6.6|5.0|8.3|8.3|22.7|1333.3|0|0
+ZP|W|lpctiny|single|stereo|36000|13.4|11.7|18.3|25.0|38.4|1333.3|0|0
+ZP|W|lpctiny|spread|stereo|36000|13.4|11.7|15.0|18.3|32.4|1333.3|0|0
+ZP|W|lpctiny-D128|single|stereo|18000|17.5|16.7|23.3|23.3|24.4|2666.7|0|0
+ZP|W|lpctiny-D128|spread|stereo|18000|17.5|16.7|23.3|23.3|38.0|2666.7|0|0
+ZP|W|lpclite|single|stereo|36000|26.6|21.7|38.3|38.3|50.6|1333.3|0|0
+ZP|W|lpclite|spread|stereo|36000|26.6|25.0|31.7|31.7|41.5|1333.3|0|0
+ZP|I|done|

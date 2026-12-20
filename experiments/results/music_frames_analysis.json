@@ -1,0 +1,158 @@
+{
+ "zero": {
+  "pre_onset_share_all": 0.14947376986925623,
+  "pre_onset_share_worst": 0.9389416553595658,
+  "median_ahead_worst": 15.191958735176662,
+  "median_ahead_all": -0.08960078134019023,
+  "spearman_ahead": -0.060616894439353045,
+  "spearman_rise": -0.244218972175643,
+  "spearman_level": -0.22904713510048097,
+  "onset_share_all": 0.06474800629306136,
+  "onset_share_worst": 0.16824966078697423,
+  "median_rise_worst": -0.042012067097534155,
+  "median_rise_all": -0.7356966181090525,
+  "median_level_worst": -17.385872280777225,
+  "median_level_all": -11.101100858121214,
+  "examples": [
+   {
+    "excerpt": "BKS - Bulldozer",
+    "t": 48.73,
+    "ser": -0.07867238961615912,
+    "rise": 16.20780534386804,
+    "ahead": 23.199410557643407
+   },
+   {
+    "excerpt": "PR - Happy Daze",
+    "t": 43.91,
+    "ser": -0.007209467138519894,
+    "rise": -15.56860243072041,
+    "ahead": 18.74951472124254
+   },
+   {
+    "excerpt": "PR - Happy Daze",
+    "t": 49.85,
+    "ser": -0.004772360748872943,
+    "rise": -24.021740058950364,
+    "ahead": 24.700499273650827
+   },
+   {
+    "excerpt": "PR - Happy Daze",
+    "t": 55.81,
+    "ser": -0.0039257062836463765,
+    "rise": -16.690683921409963,
+    "ahead": 19.612157544377617
+   },
+   {
+    "excerpt": "PR - Happy Daze",
+    "t": 55.79,
+    "ser": -0.0024350061935632856,
+    "rise": -31.877874473196716,
+    "ahead": 30.40822669019168
+   }
+  ]
+ },
+ "lpc": {
+  "pre_onset_share_all": 0.14947376986925623,
+  "pre_onset_share_worst": 0.9552238805970149,
+  "median_ahead_worst": 15.352553050356608,
+  "median_ahead_all": -0.08960078134019023,
+  "spearman_ahead": -0.0931250860281822,
+  "spearman_rise": -0.2269006283978159,
+  "spearman_level": -0.19252531061009498,
+  "onset_share_all": 0.06474800629306136,
+  "onset_share_worst": 0.16010854816824965,
+  "median_rise_worst": -0.37892274832868744,
+  "median_rise_all": -0.7356966181090525,
+  "median_level_worst": -17.458535808653075,
+  "median_level_all": -11.101100858121214,
+  "examples": [
+   {
+    "excerpt": "BKS - Bulldozer",
+    "t": 48.73,
+    "ser": -0.08259927878826209,
+    "rise": 16.20780534386804,
+    "ahead": 23.199410557643407
+   },
+   {
+    "excerpt": "Side Effects Project - Sing With Me",
+    "t": 37.83,
+    "ser": -0.009761748692019272,
+    "rise": -0.4376463024138816,
+    "ahead": 23.789178039779152
+   },
+   {
+    "excerpt": "PR - Happy Daze",
+    "t": 43.91,
+    "ser": -0.0073920174884714975,
+    "rise": -15.56860243072041,
+    "ahead": 18.74951472124254
+   },
+   {
+    "excerpt": "PR - Happy Daze",
+    "t": 49.85,
+    "ser": -0.005978010640898447,
+    "rise": -24.021740058950364,
+    "ahead": 24.700499273650827
+   },
+   {
+    "excerpt": "PR - Happy Daze",
+    "t": 55.79,
+    "ser": -0.0056876360281660635,
+    "rise": -31.877874473196716,
+    "ahead": 30.40822669019168
+   }
+  ]
+ },
+ "nn": {
+  "pre_onset_share_all": 0.14947376986925623,
+  "pre_onset_share_worst": 0.9647218453188603,
+  "median_ahead_worst": 15.418163272708794,
+  "median_ahead_all": -0.08960078134019023,
+  "spearman_ahead": -0.13055393904576174,
+  "spearman_rise": -0.14992321485689347,
+  "spearman_level": -0.12413025769807469,
+  "onset_share_all": 0.06474800629306136,
+  "onset_share_worst": 0.1546811397557666,
+  "median_rise_worst": -0.6987001939293973,
+  "median_rise_all": -0.7356966181090525,
+  "median_level_worst": -17.62636596241376,
+  "median_level_all": -11.101100858121214,
+  "examples": [
+   {
+    "excerpt": "Punkdisco - Oral Hygiene",
+    "t": 53.49,
+    "ser": -0.5759564108787976,
+    "rise": -0.300086418907317,
+    "ahead": 14.124330278464143
+   },
+   {
+    "excerpt": "PR - Happy Daze",
+    "t": 45.65,
+    "ser": -0.498356165951789,
+    "rise": 7.440924928343664,
+    "ahead": 34.20641696898128
+   },
+   {
+    "excerpt": "BKS - Bulldozer",
+    "t": 48.73,
+    "ser": -0.11084775395286796,
+    "rise": 16.20780534386804,
+    "ahead": 23.199410557643407
+   },
+   {
+    "excerpt": "Side Effects Project - Sing With Me",
+    "t": 37.83,
+    "ser": -0.029471161627655333,
+    "rise": -0.4376463024138816,
+    "ahead": 23.789178039779152
+   },
+   {
+    "excerpt": "PR - Happy Daze",
+    "t": 55.79,
+    "ser": -0.00976988354160871,
+    "rise": -31.877874473196716,
+    "ahead": 30.40822669019168
+   }
+  ]
+ }
+}
