@@ -3,6 +3,7 @@
 #   make                       zir, zir-L128, lpctiny, lpctiny-D128, lpclite in the modes ref /
 #                              mono / stereo (internal flash)
 #   make program-dfu           flash it 
+#   make WCET=1                worst-case test: every hop timed, two channels
 #
 #   make WITH_NN=1             lpc and nn in the modes ref / mono (one instance; runs from SRAM)
 #   make WITH_NN=1 program-dfu flash it (the Daisy bootloader must be installed once first:
@@ -36,6 +37,10 @@ OPT     = -O3 -fno-tree-loop-distribute-patterns
 # make LPC_DOUBLE=0 : LPC analysis in float, as in the PC / Raspberry Pi builds (comparison only)
 ifneq ($(LPC_DOUBLE),0)
 C_DEFS += -DZP_LPC_DOUBLE
+endif
+
+ifeq ($(WCET),1)
+C_DEFS += -DZP_RUN_WCET -DZP_ENABLE_SPREAD=1
 endif
 
 ifeq ($(WITH_NN),1)

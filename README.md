@@ -49,6 +49,7 @@ The models trained on recordings from MUSDB18-HQ are `models/zp_nn_music.npz` an
 cd c
 make MODEL=../models/zp_nn.h
 ./zp_bench                  # runs the self-test
+make clean && make SPREAD=1 && ./zp_bench wcet   # worst-case test: every hop timed, stereo
 ```
 
 ### Raspberry Pi
@@ -72,6 +73,7 @@ Requires the Arm GCC toolchain (`arm-none-eabi-gcc`) and
 cd daisy/ZPSelfTest
 make                            # -> build/zp_selftest_daisy.bin
 make clean && make WITH_NN=1    # variant with the neural estimator (needs the Daisy bootloader)
+make clean && make WCET=1       # worst-case test: every hop timed, two channels
 ```
 
 ### ESP32-S3
@@ -84,6 +86,7 @@ cd esp32/ZPSelfTest
 idf.py set-target esp32s3
 idf.py build                            # -> build/zp_selftest_esp32.bin
 idf.py -B build_nn -DZP_NN=1 build      # variant with the neural estimator
+idf.py -B build_wcet -DZP_WCET=1 build  # worst-case test: every hop timed, two channels
 ```
 
 ### STM32 (STM32F103C8)

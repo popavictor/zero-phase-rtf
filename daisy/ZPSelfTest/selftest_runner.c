@@ -20,7 +20,11 @@ static zprt_t zr __attribute__((section(".dtcmram_bss")));
 
 int zpd_run(zpd_clock_fn clock, double ticks_per_us, zpd_print_fn print, const char *platform)
 {
-#ifdef ZP_WITH_MODEL
+#if defined(ZP_RUN_WCET) && !defined(ZP_WITH_MODEL)
+    /* worst-case test (make WCET=1): two channels, every hop timed */
+    return zp_selftest_wcet(&zl, &zr, (zp_now_us_fn)clock, ticks_per_us, (zp_print_fn)print,
+                            ZPD_WCET_HOPS, platform);
+#elif defined(ZP_WITH_MODEL)
     int n = zp_selftest_run(&zl, NULL, &zp_nn_model, (zp_now_us_fn)clock, ticks_per_us,
                             (zp_print_fn)print, ZPD_HOPS, ZPD_RUNS, platform, "lpc");
     n += zp_selftest_run(&zl, NULL, &zp_nn_model, (zp_now_us_fn)clock, ticks_per_us,

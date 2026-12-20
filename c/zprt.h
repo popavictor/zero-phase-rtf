@@ -33,6 +33,10 @@
  *   ZP_WORK_SECTION    linker section of the shared scratch (gcc), e.g. '".dtcmram_bss"'
  *   ZP_STEREO_GROUP    sections processed together by zp_process_hop_stereo (1 or 2; default
  *                      2, 1 on Xtensa, whose FPU has only 16 registers)
+ *   ZP_ENABLE_SPREAD   1: zp_set_lpc_spread() can spread the refit of the autocorrelation
+ *                      method over the hops of a refit interval, so that no hop carries the
+ *                      whole analysis (bounded worst-case time per hop). Adds a window-sized
+ *                      buffer per instance.                                         (0)
  *
  * Two code paths are compiled in. The optimised path (default) and the reference path of
  * the first implementation (zp_set_reference(zp, 1)), kept to measure the speed-up; both
@@ -97,6 +101,13 @@ extern "C" {
 #ifndef ZP_SHARED_WORK
 #define ZP_SHARED_WORK 0
 #endif
+#ifndef ZP_ENABLE_SPREAD
+#define ZP_ENABLE_SPREAD 0
+#endif
+#if !ZP_ENABLE_LPC
+#undef ZP_ENABLE_SPREAD
+#define ZP_ENABLE_SPREAD 0
+#endif
 #ifndef ZP_STEREO_GROUP
 #if defined(__XTENSA__)
 #define ZP_STEREO_GROUP 1
@@ -145,7 +156,7 @@ typedef struct {
     zp_lfloat wf[ZP_MAX_LPC_WINDOW], wb[ZP_MAX_LPC_WINDOW];     // Burg / windowed signal
     zp_float xpred[ZP_MAX_HORIZON];                             // reference path
     zp_lfloat xbuf[ZP_MAX_LPC_ORDER + ZP_MAX_HORIZON];          // optimised path: last p
-                                                                   samples, then prediction
+                                                                // samples, then prediction
 } zp_work_t;
 #endif
 
@@ -164,9 +175,14 @@ typedef struct {
     zp_lfloat a[ZP_MAX_LPC_ORDER + 1];
     int hist_pos;                                // oldest sample of the history window
     zp_float hist[2 * ZP_HIST_LEN];              // mirrored ring: window = hist[hist_pos ..
-                                                    hist_pos + ZP_HIST_LEN - 1], no shifting */
+                                                 // hist_pos + ZP_HIST_LEN - 1], no shifting
 #if !ZP_SHARED_WORK
     zp_work_t work;
+#endif
+#if ZP_ENABLE_SPREAD
+    int lpc_spread, spread_phase;                // refit spread over update_every hops
+    zp_lfloat spread_r[ZP_MAX_LPC_ORDER + 1];
+    zp_lfloat spread_w[ZP_MAX_LPC_WINDOW];
 #endif
 #endif
 #if ZP_ENABLE_PSI
@@ -197,6 +213,13 @@ int  zp_set_sos(zprt_t *zp, const zp_float *sos5, int K);
 void zp_set_estimator(zprt_t *zp, zp_est_t est);
 #if ZP_ENABLE_LPC
 int  zp_config_lpc(zprt_t *zp, int order, int window, int horizon, int update_every, zp_lpc_method_t method);
+#endif
+#if ZP_ENABLE_SPREAD
+/* 1 = spread the refit of the autocorrelation method over the update_every hops of a refit
+ * interval: the window is taken at the first hop, (order+1)/update_every lags are computed per
+ * hop, and the new predictor is installed at the last hop of the interval (it is therefore
+ * update_every-1 hops older than with the default single-hop refit). Burg is not affected. */
+void zp_set_lpc_spread(zprt_t *zp, int on);
 #endif
 #if ZP_ENABLE_NN
 /* Attach a trained model. Also sets the LPC order/window/horizon to the model's values

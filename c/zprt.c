@@ -363,6 +363,9 @@ void zp_reset(zprt_t *zp)
     zp->a[0] = 1;
     zp->lpc_ratio = 1;
     zp->lpc_count = 0;
+#if ZP_ENABLE_SPREAD
+    zp->spread_phase = 0;
+#endif
 #endif
 }
 
@@ -473,6 +476,9 @@ int zp_config_lpc(zprt_t *zp, int order, int window, int horizon, int update_eve
     zp->lpc_order = order; zp->lpc_window = window; zp->lpc_horizon = horizon;
     zp->lpc_update_every = update_every; zp->lpc_method = (int)method;
     zp->lpc_count = 0;
+#if ZP_ENABLE_SPREAD
+    zp->spread_phase = 0;
+#endif
     return 0;
 }
 #endif
@@ -695,12 +701,39 @@ static void zp_burg_opt(zprt_t *zp, zp_work_t *w, const zp_float *x, int N, int 
     zp->lpc_ratio = (zp_float)ratio;
 }
 
+/* Levinson-Durbin recursion with white-noise correction; r is modified (r[0]). */
+static void zp_levinson_opt(zprt_t *zp, zp_lfloat *r, int p)
+{
+    zp_lfloat *a = zp->a;
+    zp_lfloat tmp[ZP_MAX_LPC_ORDER + 1], err, ratio = 1;
+    int k, i;
+    a[0] = 1;
+    for (i = 1; i <= p; i++) a[i] = 0;
+    if (r[0] > 0) {
+        r[0] *= (zp_lfloat)(1.0 + 1e-5);                 // white-noise correction
+        err = r[0];
+        for (i = 1; i <= p; i++) {
+            zp_lfloat acc = r[i], kk;
+            for (k = 1; k < i; k++) acc += a[k] * r[i - k];
+            kk = -acc / err;
+            if (!(kk > (zp_lfloat)-1 && kk < (zp_lfloat)1)) break;
+            for (k = 1; k < i; k++) tmp[k] = a[k] + kk * a[i - k];
+            for (k = 1; k < i; k++) a[k] = tmp[k];
+            a[i] = kk;
+            err *= (1 - kk * kk);
+            ratio *= (1 - kk * kk);
+            if (err <= 0) break;
+        }
+    }
+    zp->lpc_ratio = (zp_float)ratio;
+}
+
 /* autocorrelation method with four partial sums per lag */
 static void zp_autocorr_opt(zprt_t *zp, zp_work_t *w, const zp_float *x, int N, int p)
 {
-    zp_lfloat *xw = w->wf, *a = zp->a;
-    zp_lfloat r[ZP_MAX_LPC_ORDER + 1], tmp[ZP_MAX_LPC_ORDER + 1], err, ratio = 1;
-    int n, k, i;
+    zp_lfloat *xw = w->wf;
+    zp_lfloat r[ZP_MAX_LPC_ORDER + 1];
+    int n, k;
     {   /* Hann window as in the reference */
         const zp_lfloat cd = (zp_lfloat)cos(2.0 * M_PI / (double)(N - 1));
         const zp_lfloat sd = (zp_lfloat)sin(2.0 * M_PI / (double)(N - 1));
@@ -723,26 +756,46 @@ static void zp_autocorr_opt(zprt_t *zp, zp_work_t *w, const zp_float *x, int N, 
         for (; n < M; n++) a0 += xw[n] * u[n];
         r[k] = (a0 + a1) + (a2 + a3);
     }
-    a[0] = 1;
-    for (i = 1; i <= p; i++) a[i] = 0;
-    if (r[0] > 0) {
-        r[0] *= (zp_lfloat)(1.0 + 1e-5);                 // white-noise correction
-        err = r[0];
-        for (i = 1; i <= p; i++) {
-            zp_lfloat acc = r[i], kk;
-            for (k = 1; k < i; k++) acc += a[k] * r[i - k];
-            kk = -acc / err;
-            if (!(kk > (zp_lfloat)-1 && kk < (zp_lfloat)1)) break;
-            for (k = 1; k < i; k++) tmp[k] = a[k] + kk * a[i - k];
-            for (k = 1; k < i; k++) a[k] = tmp[k];
-            a[i] = kk;
-            err *= (1 - kk * kk);
-            ratio *= (1 - kk * kk);
-            if (err <= 0) break;
+    zp_levinson_opt(zp, r, p);
+}
+
+#if ZP_ENABLE_SPREAD
+void zp_set_lpc_spread(zprt_t *zp, int on) { zp->lpc_spread = on ? 1 : 0; zp->spread_phase = 0; }
+
+/* The same analysis as zp_autocorr_opt, spread over R = update_every hops (phase 0..R-1):
+   phase 0 windows the current analysis window into spread_w; every phase computes its share
+   of the lags; the last phase runs the Levinson recursion and installs the predictor. */
+static void zp_autocorr_spread(zprt_t *zp, const zp_float *x, int N, int p)
+{
+    const int R = zp->lpc_update_every, ph = zp->spread_phase;
+    zp_lfloat *xw = zp->spread_w, *r = zp->spread_r;
+    int n, k, k0 = ((p + 1) * ph) / R, k1 = ((p + 1) * (ph + 1)) / R;
+    if (ph == 0) {
+        const zp_lfloat cd = (zp_lfloat)cos(2.0 * M_PI / (double)(N - 1));
+        const zp_lfloat sd = (zp_lfloat)sin(2.0 * M_PI / (double)(N - 1));
+        zp_lfloat c = 1, sn = 0, t;
+        for (n = 0; n < N; n++) {
+            xw[n] = (zp_lfloat)x[n] * ((zp_lfloat)0.5 - (zp_lfloat)0.5 * c);
+            t = c * cd - sn * sd;
+            sn = sn * cd + c * sd;
+            c = t;
         }
     }
-    zp->lpc_ratio = (zp_float)ratio;
+    for (k = k0; k < k1; k++) {
+        zp_lfloat a0 = 0, a1 = 0, a2 = 0, a3 = 0;
+        const zp_lfloat *u = xw + k;
+        int M = N - k;
+        for (n = 0; n + 3 < M; n += 4) {
+            a0 += xw[n] * u[n];         a1 += xw[n + 1] * u[n + 1];
+            a2 += xw[n + 2] * u[n + 2]; a3 += xw[n + 3] * u[n + 3];
+        }
+        for (; n < M; n++) a0 += xw[n] * u[n];
+        r[k] = (a0 + a1) + (a2 + a3);
+    }
+    if (ph == R - 1) zp_levinson_opt(zp, r, p);
+    zp->spread_phase = (ph + 1) % R;
 }
+#endif
 
 /* Prediction into w->xbuf: xbuf[0..p-1] = last p samples, xbuf[p+m] = x^(m). The terms
    that do not involve the newest value are summed first, in four partial sums, so that
@@ -755,6 +808,11 @@ static int zp_predict_opt(zprt_t *zp, zp_work_t *w)
     const zp_lfloat *a = zp->a;
     zp_lfloat *x = w->xbuf + zp->lpc_order, lim;
     int p = zp->lpc_order, P = zp->lpc_horizon, m, k;
+#if ZP_ENABLE_SPREAD
+    if (zp->lpc_spread && zp->lpc_method == ZP_LPC_AUTOCORR && zp->lpc_update_every > 1)
+        zp_autocorr_spread(zp, win, zp->lpc_window, p);
+    else
+#endif
     if (zp->lpc_count % zp->lpc_update_every == 0) {
         if (zp->lpc_method == ZP_LPC_AUTOCORR) zp_autocorr_opt(zp, w, win, zp->lpc_window, p);
         else zp_burg_opt(zp, w, win, zp->lpc_window, p);
@@ -999,7 +1057,7 @@ void zp_process_hop(zprt_t *zp, const zp_float *in, zp_float *out)
     zp_estimate(zp, s);                                                         // 2. state at edge
     for (i = 0; i < L; i++) zp->v_tail[i] = seg[D + i];
     zp_cascade((const zp_float (*)[5])zp->sos, K, s, seg, seg, D + L, 1);       // 3. anticausal pass
-    zp_finish_hop(zp, out);                                                     // 4.-5. */
+    zp_finish_hop(zp, out);                                                     // 4.-5.
 }
 
 void zp_process_hop_stereo(zprt_t *l, zprt_t *r, const zp_float *in_l, const zp_float *in_r,

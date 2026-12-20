@@ -69,7 +69,10 @@ const char *zpe_prepare_model(void)
 
 int zpe_run(zpe_clock_fn clock, double ticks_per_us, zpe_print_fn print, const char *platform)
 {
-#ifdef ZP_WITH_MODEL
+#if defined(ZP_RUN_WCET) && !defined(ZP_WITH_MODEL)
+    return zp_selftest_wcet(&zp, &zp2, (zp_now_us_fn)clock, ticks_per_us, (zp_print_fn)print,
+                            ZPE_WCET_HOPS, platform);
+#elif defined(ZP_WITH_MODEL)
     return zp_selftest_run(&zp, NULL, nn_used, (zp_now_us_fn)clock, ticks_per_us,
                            (zp_print_fn)print, ZPE_HOPS, ZPE_RUNS, platform, "nn");
 #else   // every configuration; nn prints n/a (no model in this build)

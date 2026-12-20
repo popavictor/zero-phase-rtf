@@ -84,7 +84,7 @@ static void io_init(void)
 #ifndef ZP_EMU
     RCC_APB2ENR |= (1u << 0) | (1u << 2) | (1u << 4) | (1u << 14); // AFIO, GPIOA, GPIOC, USART1
     GPIOA_CRH = (GPIOA_CRH & ~(0xFu << 4)) | (0xBu << 4);   // PA9: alternate push-pull 50 MHz
-    GPIOC_CRH = (GPIOC_CRH & ~(0xFu << 20)) | (0x2u << 20); // PC13: output push-pull 2 MHz */
+    GPIOC_CRH = (GPIOC_CRH & ~(0xFu << 20)) | (0x2u << 20); // PC13: output push-pull 2 MHz
     USART1_BRR = (sysclk_hz + BAUD / 2) / BAUD;             // USART1 runs on APB2 = SYSCLK
     USART1_CR1 = (1u << 13) | (1u << 3);                    // UE, TE
 #endif

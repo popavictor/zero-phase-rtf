@@ -6,6 +6,7 @@
 #define ZPE_FS 48000.0
 #define ZPE_HOPS 3000       // hops per measurement (as on every platform)
 #define ZPE_RUNS 3
+#define ZPE_WCET_HOPS 36000L  /* worst-case test: 36000 hops of 64 samples = 48 s per configuration */
 
 typedef unsigned long (*zpe_clock_fn)(void);
 typedef void (*zpe_print_fn)(const char *line);

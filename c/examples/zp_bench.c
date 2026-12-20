@@ -3,6 +3,8 @@
  *
  *   zp_bench [hops] [runs] [config]  timing self-test (zp_selftest.h; the same test as on the
  *                                    microcontrollers)
+ *   zp_bench wcet [hops]             worst-case test: every hop timed, continuous stereo
+ *                                    processing (default 36000 hops = 48 s of audio)
  *   zp_bench in.f32 out.f32 EST [hop lookahead fs]
  *                                    process a raw mono float32 file with the demo EQ
  *                                    EST = zero | zir | lpc | nn
@@ -53,6 +55,12 @@ int main(int argc, char **argv)
     double fs = 48000.0;
     int hop = 64, look = 64;
 
+    if (argc >= 2 && !strcmp(argv[1], "wcet")) {    // worst-case test
+        char plat[96];
+        snprintf(plat, sizeof plat, "zp_bench (POSIX), compiler %s", __VERSION__);
+        zp_selftest_wcet(&zp, &zp2, now_ns, 1000.0, print_line, argc >= 3 ? atol(argv[2]) : 36000L, plat);
+        return 0;
+    }
     /* Will be in file mode when the first argument is not a number (timing mode: hops runs config) */
     if (argc >= 4 && strspn(argv[1], "0123456789") != strlen(argv[1])) {
         int est = parse_est(argv[3]);

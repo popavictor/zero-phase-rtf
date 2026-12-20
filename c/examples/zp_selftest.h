@@ -167,7 +167,7 @@ static int zp_selftest_one(zprt_t *l, zprt_t *r, const zp_selftest_cfg_t *c, int
  * r may be NULL (stereo not measured, e.g. when two instances do not fit in RAM).
  * nn may be NULL (no neural model). only: NULL = all configurations, otherwise the name
  * of the one configuration to run. Returns the number of measurements made. */
-static int zp_selftest_run(zprt_t *l, zprt_t *r, const zp_nn_t *nn, zp_now_us_fn now,
+static inline int zp_selftest_run(zprt_t *l, zprt_t *r, const zp_nn_t *nn, zp_now_us_fn now,
                            double ticks_per_us, zp_print_fn print, int n_hops, int n_runs,
                            const char *platform, const char *only)
 {
@@ -233,6 +233,117 @@ static int zp_selftest_run(zprt_t *l, zprt_t *r, const zp_nn_t *nn, zp_now_us_fn
                 }
                 print(line);
             }
+    print("ZP|I|done|");
+    return count;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Worst-case test.
+ * Continuous processing of n_hops_64 hops of 64 samples (n_hops_64 * 64 / 48000 s of audio;
+ * hop 128: half as many hops), two channels through zp_process_hop_stereo when r != NULL.
+ * Every hop is timed individually. Printed per configuration:
+ *   ZP|W|<config>|<refit>|<mode>|<hops>|<mean us>|<p50>|<p99>|<p99.9>|<max us>|<hop us>|<misses>|<over 80 %>
+ * refit: "single" = whole LPC analysis in one hop, "spread" = analysis spread
+ * over the refit interval (zp_set_lpc_spread, needs ZP_ENABLE_SPREAD=1), "-" = no refit.
+ * misses = hops that took longer than the hop period; over 80 % = hops above 80 % of it.
+ * Percentiles come from a histogram with bins of 1/400 of the hop period (exact max).
+ * ------------------------------------------------------------------------------------------ */
+#define ZP_WCET_BINS 800                 /* up to twice the hop period, plus overflow */
+#define ZP_WCET_NCFG 8
+static const struct { const char *name; int cfg, spread; } zp_wcet_list[ZP_WCET_NCFG] = {
+    { "zir", 0, 0 }, { "zir-L128", 1, 0 },
+    { "lpctiny", 2, 0 }, { "lpctiny", 2, 1 },
+    { "lpctiny-D128", 3, 0 }, { "lpctiny-D128", 3, 1 },
+    { "lpclite", 4, 0 }, { "lpclite", 4, 1 },
+};
+
+static double zp_wcet_pct(const unsigned long *hist, unsigned long n, double q, double binw)
+{
+    unsigned long target = (unsigned long)(q * (double)n), acc = 0;
+    int b;
+    for (b = 0; b <= ZP_WCET_BINS; b++) {
+        acc += hist[b];
+        if (acc > target) return ((double)b + 0.5) * binw;
+    }
+    return (double)ZP_WCET_BINS * binw;
+}
+
+static inline int zp_selftest_wcet(zprt_t *l, zprt_t *r, zp_now_us_fn now, double ticks_per_us,
+                            zp_print_fn print, long n_hops_64, const char *platform)
+{
+    static unsigned long hist[ZP_WCET_BINS + 1];
+    static zp_float xl[ZP_MAX_HOP], xr[ZP_MAX_HOP], yl[ZP_MAX_HOP], yr[ZP_MAX_HOP];
+    char line[200], *p;
+    int li, count = 0;
+    const double fs = 48000.0;
+    p = zp_st_puts(line, "ZP|I|worst-case test|");
+    p = zp_st_puts(p, platform);
+    print(line);
+    p = zp_st_puts(line, "ZP|I|columns|config|refit|mode|hops|mean|p50|p99|p99.9|max|hop period|misses|over 80%");
+    print(line);
+    for (li = 0; li < ZP_WCET_NCFG; li++) {
+        const zp_selftest_cfg_t *c = &zp_selftest_cfgs[zp_wcet_list[li].cfg];
+        const int spread = zp_wcet_list[li].spread, stereo = r != 0, D = c->hop;
+        const double hop_us = (double)D / fs * 1e6, binw = hop_us / 400.0;
+        const zp_float c1 = (zp_float)0.99989634, s1 = (zp_float)0.01439847;
+        const zp_float c2 = (zp_float)0.98384712, s2 = (zp_float)0.17901011;
+        zp_float a1 = (zp_float)0.3, b1 = 0, a2 = (zp_float)0.2, b2 = 0, t;
+        unsigned lcg = 12345u, lcg2 = 67890u;
+        unsigned long long acc = 0;
+        unsigned long n_hops = (unsigned long)(n_hops_64 * 64 / D), h, maxt = 0, miss = 0, over = 0;
+        int i, b;
+        p = zp_st_puts(line, "ZP|W|");
+        p = zp_st_puts(p, c->name); p = zp_st_puts(p, "|");
+        p = zp_st_puts(p, c->est != 2 ? "-" : spread ? "spread" : "single"); p = zp_st_puts(p, "|");
+        p = zp_st_puts(p, stereo ? "stereo|" : "mono|");
+        if (zp_selftest_setup(l, c, 0, fs, 0) != 0 || (stereo && zp_selftest_setup(r, c, 0, fs, 0) != 0)) {
+            zp_st_puts(p, "n/a");
+            print(line);
+            continue;
+        }
+#if ZP_ENABLE_SPREAD
+        zp_set_lpc_spread(l, spread);
+        if (stereo) zp_set_lpc_spread(r, spread);
+#else
+        if (spread) { zp_st_puts(p, "n/a (build without ZP_ENABLE_SPREAD)"); print(line); continue; }
+#endif
+        for (b = 0; b <= ZP_WCET_BINS; b++) hist[b] = 0;
+        for (h = 0; h < n_hops; h++) {
+            unsigned long t0, dt;
+            double us;
+            for (i = 0; i < D; i++) {
+                lcg = lcg * 1664525u + 1013904223u;
+                lcg2 = lcg2 * 1664525u + 1013904223u;
+                xl[i] = b1 + b2 + (zp_float)0.05 * ((zp_float)(lcg >> 8) * (zp_float)(1.0 / 8388608.0) - 1);
+                xr[i] = b2 - b1 + (zp_float)0.05 * ((zp_float)(lcg2 >> 8) * (zp_float)(1.0 / 8388608.0) - 1);
+                t = a1 * c1 - b1 * s1; b1 = b1 * c1 + a1 * s1; a1 = t;
+                t = a2 * c2 - b2 * s2; b2 = b2 * c2 + a2 * s2; a2 = t;
+            }
+            t0 = now();
+            if (stereo) zp_process_hop_stereo(l, r, xl, xr, yl, yr);
+            else zp_process_hop(l, xl, yl);
+            dt = (unsigned long)(now() - t0);
+            acc += dt;
+            if (dt > maxt) maxt = dt;
+            us = (double)dt / ticks_per_us;
+            b = (int)(us / binw);
+            if (b > ZP_WCET_BINS || b < 0) b = ZP_WCET_BINS;
+            hist[b]++;
+            if (us > hop_us) miss++;
+            if (us > 0.8 * hop_us) over++;
+        }
+        p = zp_st_putu(p, (unsigned long long)n_hops); p = zp_st_puts(p, "|");
+        p = zp_st_putf(p, (double)acc / (double)n_hops / ticks_per_us, 1); p = zp_st_puts(p, "|");
+        p = zp_st_putf(p, zp_wcet_pct(hist, n_hops, 0.5, binw), 1); p = zp_st_puts(p, "|");
+        p = zp_st_putf(p, zp_wcet_pct(hist, n_hops, 0.99, binw), 1); p = zp_st_puts(p, "|");
+        p = zp_st_putf(p, zp_wcet_pct(hist, n_hops, 0.999, binw), 1); p = zp_st_puts(p, "|");
+        p = zp_st_putf(p, (double)maxt / ticks_per_us, 1); p = zp_st_puts(p, "|");
+        p = zp_st_putf(p, hop_us, 1); p = zp_st_puts(p, "|");
+        p = zp_st_putu(p, (unsigned long long)miss); p = zp_st_puts(p, "|");
+        zp_st_putu(p, (unsigned long long)over);
+        print(line);
+        count++;
+    }
     print("ZP|I|done|");
     return count;
 }
