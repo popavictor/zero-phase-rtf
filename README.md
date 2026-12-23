@@ -148,3 +148,5 @@ The first lines of each script list all its options. PEAQ (`rev_peaq.py`) needs 
 `experiments/mushra_site/README.md`; its stimuli are rendered with
 `python experiments/rev_listening.py export --wav-dir /path/to/musdb18hq/test`, and the answers
 are analysed with `python experiments/rev_mushra_analysis.py <folder of result files>`.
+`experiments/results/mushra.json` holds the summary of the test (scores, confidence intervals, tests and
+the listener background as counts); the individual answer files are not included.

@@ -27,6 +27,21 @@ PAIRS = [("trunc64", "zero64"), ("zero64", "lpctiny64"), ("lpctiny64", "lpc64"),
          ("zero64", "zir128")]
 
 
+
+def listener_counts(kept):
+    """
+    Listener background as counts per answer (age group, experience, earlier tests, hearing).
+    Individual answers and headphone models are not written, so that no listener can be singled out.
+    """
+    out = {}
+    for key in ("age", "experience", "testsBefore", "hearingImpairment"):
+        c = {}
+        for s in kept:
+            v = s["info"].get(key, "n/a")
+            c[v] = c.get(v, 0) + 1
+        out[key] = dict(sorted(c.items()))
+    return out
+
 def holm(p):
     p = np.asarray(p, float); o = np.argsort(p); adj = np.empty_like(p); run = 0.0
     for r, i in enumerate(o):
@@ -50,7 +65,7 @@ def main(folder):
         bad_anc = np.mean([t["ratings"]["anchor35"] > 90 for t in tr])
         (excluded if (bad_ref > 0.15 or bad_anc > 0.15) else kept).append(s)
     out = {"n_total": len(subs), "n_kept": len(kept), "n_excluded": len(excluded), "n_pilot_without_anchor70": len(pilot),
-           "listeners": [s["info"] for s in kept], "by_setting": {}, "tests": {}}
+           "listeners": listener_counts(kept), "by_setting": {}, "tests": {}}
     for scope in ("all", "A", "B", "C"):
         per = {c: [] for c in ORDER}                 # per-listener mean score
         for s in kept:
